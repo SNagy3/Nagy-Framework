@@ -7,6 +7,24 @@ Research program on Syracuse dynamics, modular healing, and integer-cycle obstru
 - `docs/`: reconstructed project history, claim audit and research roadmap.
 - `src/`: exact arithmetic reference implementation.
 - `tests/`: regression tests.
-- Historical archive import remains pending.
+- [Historical archive](archive/historical-2026/)
+
+## Current work on divergence
+
+[Interval counts and the cost of rising Collatz minima](papers/Nagy_Orbit_Intervals.pdf)
+([LaTeX](papers/Nagy_Orbit_Intervals.tex)) develops the
+[future-minimum argument](docs/FUTURE_MINIMUM_CHAINS.md).
+
+The draft bounds how many distinct values one orbit can have in any translated
+interval. It then bounds the height gained from the additive term between
+successive future minima. Theorem 3 applies to every later odd step after
+the last visit at or below a given height. Its exceptions concern heights.
+Several heights can share a last visit.
+
+The remaining problem is to exclude an infinite expanding tail from a
+positive integer. Nontrivial cycles require a separate argument. The
+[finite checks](tests/test_orbit_intervals.py) cover the interval arithmetic,
+parity counts and disjoint charging argument. All last visits in the code
+are relative to a finite prefix.
 
 Run `python -m unittest discover -s tests -v` from the repository root (Python 3.10+).

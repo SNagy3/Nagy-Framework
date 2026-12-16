@@ -1,0 +1,307 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1.04in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173957}
+\definecolor{sea}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=sea,
+pdftitle={Interval counts and the cost of rising Collatz minima},
+pdfauthor={Nagy Framework}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{NAGY FRAMEWORK\quad / \quad INTEGER DYNAMICS}}
+\fancyhead[R]{\small\textcolor{sea}{Research draft \quad December 2026}}
+\fancyfoot[L]{\small\textcolor{ink}{Interval counts and rising minima}}
+\fancyfoot[R]{\small\thepage}
+\newcommand{\topic}[1]{\par\medskip{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\subtopic}[1]{\par\medskip\noindent{\bfseries\color{sea}#1}\quad}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\W}{W}
+\newcommand{\N}{\mathbb N}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\allowdisplaybreaks[0]
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink} Interval counts and the cost of\\[3pt] rising Collatz minima\par}
+\medskip
+{\small Stephen L. Nagy research project \quad$\cdot$\quad AI-assisted working paper}
+
+\subtopic{Question}
+Could a positive Collatz orbit escape to infinity through a succession of
+small increases driven by the additive term in $3n+1$? We bound the
+\emph{total height} that term can contribute along a chain of future minima.
+The bound leaves open escape driven by multiplicative growth.
+
+\topic{1. Two bounds for a single orbit}
+Use the shortcut map $U(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$.
+Its successive odd states follow $S(n)=(3n+1)/2^{v_2(3n+1)}$.
+Put
+\[
+ p=\log_3 2,\qquad H=-p\log_2 p-(1-p)\log_2(1-p)=0.9499555\ldots,
+ \qquad W(X)=\frac{X^H}{(1+\log_2 X)^{3/2}}
+\]
+for $X\ge1$. Unmarked logarithms are natural. All implied constants in
+the main results are absolute.
+
+\subtopic{Theorem 1. Interval count}
+If $\mathcal O$ is the set of distinct values on any
+positive $U$-orbit, then for all real $a$ and $X\ge1$,
+\[
+ \boxed{\quad \#\big(\mathcal O\cap[a,a+X)\big)\ll W(X).\quad}
+\]
+In particular $\sum_{x\in\mathcal O} x^{-H}<\infty$ uniformly over starting
+values. The power $3/2$ of the logarithm gives convergence at $H$.
+We do not assert that the exponent $H$ is optimal.
+
+\subtopic{Theorem 2. Height gained at minima}
+Suppose an odd orbit diverges. List in time order the states $m_i$ that
+are strictly smaller than every later state. Write $g_i=m_{i+1}-m_i$.
+If $L_i$ odd steps and $T_i$ divisions by two connect these minima,
+put $c_i=3^{L_i}/2^{T_i}$. Then
+\[
+ e_i:=g_i-(c_i-1)m_i>0,\qquad
+ \boxed{\quad\sum_{m_i\le X} e_i\ll W(X),\quad}
+ \qquad \sum_i\frac{e_i}{m_i^H}<\infty .
+\]
+Thus links with $c_i\le1$ account for at most $O(W(X))$ height up to
+$X$. The estimate measures distance and allows many short links. In fact, outside a set of
+integer heights $h$ with finite reciprocal sum, the multiplicative
+part from the last state at or below $h$ clears $h+h^{1-H}$ at
+\emph{every} later odd step (Theorem 3).
+
+\subtopic{Proof strategy}
+A small slope squeezes a translated interval into a shorter one.
+For words avoiding such a squeeze, a two-sided count of constrained
+binary paths supplies the logarithmic saving. No statistical law for
+the digits of an individual orbit is assumed.
+\newpage
+\topic{2. A count of constrained binary words}
+Let $B_i$ be independent Bernoulli variables of parameter $p$ and
+$Z_j=\sum_{i=1}^j(B_i-p)$. The random variables serve only to count
+finite words. We use the same bounds for $-Z_j$. A sum of $n$ increments
+has maximum point mass $O(n^{-1/2})$ by Stirling's formula at the
+binomial mode. An interval of length $h$ therefore has probability
+$O((1+h)/\sqrt n)$.
+
+\subtopic{Lemma 1. One boundary}
+For $f(j)=A+B\log(1+j)$, $A,B\ge0$, let
+$\tau=\inf\{j\ge1:Z_j<-f(j)\}$. Then
+$P_n:=\prob(\tau>n)\ll_B (1+A)/\sqrt n$ for $n\ge1$.
+
+\emph{Proof.}
+The stopped sum at $\tau\wedge n$ has mean zero by independence and
+centering. At exit the overshoot is at most one. With $Y_n=Z_n+f(n)$,
+\[
+ 0\le\ex[Y_n\,\mathbf 1_{\tau>n}]
+ \le\ex[(1+f(\tau))\mathbf 1_{\tau\le n}]+f(n)P_n\le 1+2f(n).
+\]
+On survival split at $Y_n=n^{1/4}$. The interval bound below the split
+and the first moment above it give
+$P_n\ll_B(1+A+\log(1+n))n^{-1/4}$.
+Summing $P_j/(j+1)$ from $j=0$ now yields
+$\ex\log(1+\tau)\ll_B 1+A$, and also
+$\log(1+n)P_n\ll_B 1+A$. Hence the same displayed first moment
+is $\ll_B 1+A$.
+
+Split again at $\varepsilon\sqrt n$. For the lower interval,
+survival to $r=\lfloor n/2\rfloor$ is necessary. Given the first $r$
+increments, apply the interval bound to the remaining independent sum.
+For fixed small $\varepsilon>0$ and all sufficiently large $n$,
+\[
+ P_n\le C(\varepsilon+n^{-1/2})P_r+
+ \frac{C_B(1+A)}{\varepsilon\sqrt n}
+ \le \tfrac14 P_r+\frac{C'_B(1+A)}{\sqrt n}.
+\]
+Induction proves the claim since $\sqrt{n/r}\le\sqrt3$ for $n\ge2$.
+The reflected walk has the same proof. \hfill$\square$
+
+\subtopic{Lemma 2. Both ends}
+For fixed $A,B\ge0$, at most $O_{A,B}(W(2^k))$ binary words
+of length $k$ have partial counts $s_j$ of ones satisfying
+\[
+ s_j-pj\ge-A-B\log(1+\min(j,k-j))\qquad(1\le j\le k). \tag{1}
+\]
+\emph{Proof.}
+Fix a possible endpoint $u=s_k-pk\ge-A$. On the first
+$\lfloor k/3\rfloor$ increments use Lemma 1. On the last such block in
+reverse order use $Z_{k-r}-Z_k\ge-A-u-B\log(1+r)$.
+These are independent necessary events for fixed $u$. Given both outer
+blocks, the middle sum must hit one value. Thus the joint probability
+of (1) and this endpoint is $\ll_{A,B}(1+A+u)k^{-3/2}$ for $k\ge3$.
+Each such word has inverse probability
+$2^{Hk}((1-p)/p)^u$. Sum over the unit-spaced $u\ge-A$ using $p>1/2$.
+The two smaller positive lengths are immediate. \hfill$\square$
+\newpage
+\topic{3. Squeezing an interval}
+\emph{Proof of Theorem 1.}
+Take any finite path of pairwise distinct shortcut states.
+Let $F_k$ be the supremum of its count in a half-open interval of
+length $2^k$, over all such paths and all translates. It suffices to
+bound $F_k$ by $Cw_k$, where $w_k=W(2^k)$. A forward orbit either
+continues without repetition or has already exposed its entire set at
+the first repeat. Rounding general $X$ up to the next dyadic length
+costs at most $2^H$ in the bound.
+
+Discard the last $k$ path states at cost at most $k$. For each remaining
+$x\in[a,a+2^k)$ let $s_j$ count odd inputs to the first $j$ steps.
+Two distinct starts in this interval have different length-$k$ parity
+words. Indeed, for a common word their image difference would be
+$3^{s_k}(x-y)/2^k$, forcing $2^k\mid x-y$.
+
+For fixed $j\le k$ and $s=s_j$, put $b=3^s/2^j$.
+Expanding the affine steps gives
+\[
+ U^j(x)=bx+\sum_{\substack{0\le i<j\\U^i(x)\ {\rm odd}}}
+ \frac{3^{s-s_{i+1}}}{2^{j-i}}\ \in\ [ba,ba+2^{k+1}b).
+\]
+Indeed the sum is less than $3^s\le2^k b$. Call a pair $(j,s)$ small if
+\[
+ b< 2^{-20}(1+\min(j,k-j))^{-4}. \tag{2}
+\]
+Words with no small pair satisfy (1) with $A=20\log_3 2$ and
+$B=4/\log 3$. Lemma 2 bounds their contribution by a constant times
+$w_k$.
+
+For a small pair, shifting the path indices by the same $j$ preserves
+distinctness. Hence its count is at most $F_\ell$ with
+$\ell=\lceil k+1+\log_2 b\rceil$. Here $1\le\ell<k$ since $b\ge2^{-k}$
+and (2) holds. With $d=k-\ell$ and $H>3/4$,
+\[
+ \frac{w_\ell}{w_k}\le (1+d)^{3/2}2^{-Hd}
+ \le 16\,2^{-d/2}\le32\sqrt b .
+\]
+For the middle inequality use $1+d\le6\cdot2^{d/6}$, by grouping
+$d$ into blocks of six. Also $1/2<p<2/3$ gives
+$H\ge\log_2 3-2/3>3/4$.
+
+For each $j$ the square roots of the small slopes form a geometric
+sum bounded by $2^{-10}(1+\min(j,k-j))^{-2}/(1-1/\sqrt3)$.
+Each minimum occurs at most twice. Thus
+\[
+ \sum_{\text{small }(j,s)} w_\ell/w_k
+ \le 32\cdot2^{-10}\cdot 2\sum_{r\ge1}r^{-2}/(1-1/\sqrt3)<3/8.
+\]
+The union bound and induction give $F_k\le C_0 w_k+(3/8)Cw_k$,
+absorbing $k=O(w_k)$ into the first term. Choose $C$ large enough
+for this inequality and $F_0\le1$. Finally, summing
+$2^{-Hk}F_k$ over $k\ge0$ proves the moment bound. \hfill$\square$
+\newpage
+\topic{4. From distinct values to future minima}
+For an odd orbit $(n_r)$ let $T_r$ be the cumulative number of
+divisions through the first $r$ odd steps, $T_0=0$. Write
+\[
+ c_{a,b}=3^{b-a}2^{T_a-T_b},\qquad
+ P_{a,b}=\prod_{r=a}^{b-1}\left(1+\frac1{3n_r}\right),
+ \qquad n_b=n_a c_{a,b}P_{a,b}. \tag{3}
+\]
+On any path of distinct odd states, Theorem 1 bounds $\sum_r 1/n_r$
+by an absolute constant, since the odd states lie on one shortcut
+orbit. Thus $1\le P_{a,b}\ll1$ and
+$P_{a,b}-1\ll\sum_{r=a}^{b-1}1/n_r$. Two useful estimates are
+\[
+ \sum_{n_r\ge X}\frac1{n_r}\ll\frac{W(X)}X,\qquad
+ \sum_r\min(1,X/n_r)\ll W(X). \tag{4}
+\]
+For the first, sum over $[2^jX,2^{j+1}X)$ using
+$W(2^jX)\le2^{Hj}W(X)$ and $H<1$. For the second, also count
+the states below $X$.
+
+\subtopic{Proof of Theorem 2}
+An infinite nonrepeating positive orbit tends to infinity.
+Every tail therefore has an attained unique minimum. Take the first
+minimum, then the minimum strictly after it, and continue.
+Write $a,b$ for the indices of two consecutive minima $m_i,m_{i+1}$.
+Then $n_r\ge m_i$ throughout the block and
+$m_{i+1}\le n_{a+1}\le2m_i$. By (3),
+\[
+ 0<e_i=m_{i+1}(1-P_{a,b}^{-1})
+ \le \frac{2m_i}{3}\sum_{r=a}^{b-1}\frac1{n_r}.
+\]
+Here $1-1/P\le\log P$. The half-open index blocks are disjoint.
+When $m_i\le X$, use $m_i/n_r\le\min(1,X/n_r)$ and (4).
+For the weighted series use $m_i^{1-H}/n_r\le n_r^{-H}$
+and Theorem 1. \hfill$\square$
+
+\subtopic{Coefficient stopping and divergence}
+On a divergent orbit (3) gives $R_j=3^j/2^{T_j}\to\infty$.
+Take a minimum of $R_j$ on any tail. It is unique by prime
+factorization. At its index $a$, $c_{a,b}>1$ for every $b>a$.
+Conversely, an orbit with this property from some index cannot
+enter a cycle. Over any positive cycle (3) gives a one-turn coefficient
+$1/P<1$, whose powers eventually overcome any fixed initial factor.
+Thus divergence exists exactly when some positive odd start avoids
+coefficient contraction forever. Universal finite coefficient stopping
+would exclude divergence. Cycles still require separate treatment.
+
+\subtopic{Why a stronger estimate matters}
+The last equivalence needs only reciprocal summability. The next result
+uses the saving in Theorem 1 at the exponent $H$ to allow a growing
+margin above the height being crossed.
+\newpage
+\topic{5. What the last crossing must clear}
+\subtopic{Theorem 3. All later prefixes}
+On a divergent odd orbit, let $h$ range over integers at least the
+orbit minimum and let $a=a(h)$ be the last index with $n_a\le h$.
+For $X\ge1$ and $L\ge0$ we have the uniform bound
+\[
+ \#\{h\le X:\ \exists\, b>a(h),\ n_{a(h)}c_{a(h),b}\le h+L\}
+ \ll (1+L)W(X). \tag{5}
+\]
+Consequently, except on a set $E$ with $\sum_{h\in E}1/h<\infty$,
+\[
+ \boxed{\qquad n_{a(h)}c_{a(h),b}>h+h^{1-H}
+             \quad\text{for every } b>a(h).\qquad} \tag{6}
+\]
+
+\emph{Proof.}
+Take the smallest remaining exceptional height $h$ in (5) and
+one witnessing index $b$. Since $n_b>h$, remove all remaining
+exceptions below $n_b$. Their number is at most
+\[
+ n_b-h\le h(P_{a,b}-1)+LP_{a,b}
+ \ll \sum_{r=a}^{b-1}\min(1,X/n_r)+L .
+\]
+Indeed, $h<n_{a+1}\le2n_a$ and $n_r>h$ for $r>a$.
+The next chosen height is at least $n_b$, so its last index at or
+below that height is at least $b$. Thus the charged blocks $[a,b)$
+are disjoint even when the original witnesses overlap. Sum using (4).
+The number of selected blocks is at most the number of distinct
+$n_a\le X$, which is $O(W(X))$. This proves (5).
+
+On $[2^{k-1},2^k)$ take $X=2^k$ and $L=X^{1-H}$. The reciprocal sum
+of heights failing (6) in this shell is $O((1+k)^{-3/2})$.
+Summing proves (6). The same argument allows the margin
+$h^{1-H}(1+\log_2 h)^\alpha$ for $0\le\alpha<1/2$.
+\hfill$\square$
+
+\subtopic{A finite example}
+On $71,107,161,121,91$, the last state at or below $90$ is $71$.
+Four odd steps use six divisions. The linear prediction
+$71\cdot81/64=89+55/64$ falls short of $90$ even though the actual
+endpoint is $91$. This is an exception for $L=0$ on this finite segment.
+Continuing the orbit can change the last visit.
+
+\subtopic{What remains}
+A last state below $h$ is a strict future minimum. Many heights can
+have the same last state. A bound on exceptional heights alone cannot
+rule out a single integer orbit satisfying (6). For example, a long
+string of valuations equal to one gives rapidly growing linear
+predictions. Every finite length occurs from a positive integer,
+although the infinite all-ones word corresponds to $-1$ in the
+$2$-adics. The outstanding issue is infinite realization by one
+positive integer.
+
+\subtopic{Context and verification}
+{\small
+Garcia and Tal, \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf}{\emph{A note on the generalized $3n+1$ problem}},
+Acta Arith. 90 (1999), 245--250, equation (6) and Corollary 1, give
+earlier interval sparsity. See also
+\href{https://mathoverflow.net/questions/513539}{Pulowski's MathOverflow question 513539}
+on summability and discrepancy,
+\href{https://hexagonmath.org/2611.00033v1}{Nikzad, Frinkle and Bagherzadeh's preprint}
+on reciprocal sums, and the
+\href{https://github.com/GettysburgResearch/collatz/blob/main/research/RESULTS_CATALOG.md}{GettysburgResearch results catalog}
+on coefficient stopping. No priority claim is made.
+The companion tests check finite identities and counting steps.
+The proofs above are independent of computation.}
+\end{document}
