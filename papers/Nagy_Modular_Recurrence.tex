@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Arithmetic Classification and Infinite Recurrence of Expanding Cycles in Canonical Modular Syracuse Dynamics}
+\author{Stephen L. Nagy\\\small Research draft prepared with AI assistance}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove eventual periodicity for fixed expanding valuation and wrap patterns in a finite canonical-representative Syracuse map, and for cycles of bounded length. Four explicit arithmetic certificates imply a lower asymptotic density of at least $5/89$ for exponents supporting expanding cycles. The density bound is independent of exhaustive enumeration. This refutes permanent healing in the representative model, not the Collatz conjecture.
+\end{abstract}
+\section{Model}
+For positive odd $n$, define $S(n)=(3n+1)/2^{v_2(3n+1)}$. For $M=2^m$, $m\ge2$, define $F_m(r)=S(r)\bmod M$ on odd $1\le r<M$. This is not a quotient of $S$: $1\equiv9\pmod8$ but $S(1)=1$ and $S(9)=7$. A closed walk has cyclic valuations $t_i\ge1$ and wrap coefficients $k_i\in\{0,1\}$, with $k_i=0$ for $t_i\ge2$, since $S(r)<2M$ and for $t_i\ge2$ it is smaller than $M$. Write $T=\sum t_i$. Expanding means $3^L>2^T$ and refers only to the multiplicative part.
+\section{Exact classification}
+For each cyclic rotation $i$, set $P_j=\sum_{a=0}^{j-1}t_{i+a}$ and
+\[
+N_i=\sum_{j=0}^{L-1}3^{L-1-j}2^{P_j},\qquad
+W_i=\sum_{j=0}^{L-1}3^{L-1-j}2^{P_{j+1}}k_{i+j}.
+\]
+Put $D=3^L-2^T>0$. Iterating $2^{t_i}r_{i+1}=3r_i+1-M2^{t_i}k_i$ gives $Dr_i=MW_i-N_i$. Conversely the unique rational solution of the cyclic affine system is precisely these candidates: the return multiplier $3^L/2^T$ is not one, so a unique solution exists, and rotation gives each coordinate. Thus a pattern is realized if and only if all candidates are integral, positive odd, less than $M$, and have the prescribed exact valuations. A primitive cycle additionally requires pairwise distinct candidates.
+\begin{theorem}
+For any fixed expanding pattern, its realization exponents are eventually periodic, with period dividing $\operatorname{ord}_D(2)$, interpreted as one for $D=1$. This holds for both closed walks and primitive cycles.
+\end{theorem}
+\begin{proof}
+Since $N_i>0$, the canonical bounds eventually hold exactly when $0<W_i\le D$. Integrality is the periodic condition $2^mW_i\equiv N_i\pmod D$, since $D$ is odd. For $m\ge1+\max t_i$, integral candidates satisfy $r_i\equiv-N_iD^{-1}\pmod{2^{1+\max t_i}}$, fixing oddness and exact valuations. Distinctness stabilizes because two affine functions either coincide identically or intersect at most once. These conditions suffice by the cyclic equations. In particular, when the bounds on $W_i$ hold, the explicit threshold $m\ge\max(2,1+\max t_i,1+\lfloor\log_2\max N_i\rfloor)$ suffices: $M>\max N_i$, and unequal integer slopes cannot cancel an intercept difference of magnitude less than $M$.
+\end{proof}
+\begin{corollary}
+For each fixed $K$, the exponents supporting an expanding primitive cycle of length at most $K$ form an eventually periodic set.
+\end{corollary}
+\begin{proof}
+There are finitely many words with $L\le K$ and $2^T<3^L$, and finitely many binary wrap words. Apply the theorem and take their finite union.
+\end{proof}
+\section{Explicit arithmetic certificates}
+The following table gives $(N_i,W_i)$ in cyclic order. The first three rows have $D=179$, the last $D=601$. The listed exponent classes are sufficient; no completeness assumption is needed.
+\begin{center}\small
+\begin{tabular}{cccl}\toprule
+$t$ & $k$ & $m\bmod p$ & $(N_i,W_i)$\\\midrule
+11112&00010&71 (178)&(211,48),(227,72),(251,108),(287,162),(341,64)\\
+11112&00100&142 (178)&(211,72),(227,108),(251,162),(287,64),(341,96)\\
+11211&00001&35 (178)&(251,64),(287,96),(341,144),(211,108),(227,162)\\
+111112&001000&12 (25)&(665,216),(697,324),(745,486),(817,128),\\
+&&&(925,192),(1087,288)\\\bottomrule
+\end{tabular}
+\end{center}
+For the four rows respectively, $2^m\bmod D$ is $120,80,113,490$. Direct substitution verifies $D\mid 2^mW_i-N_i$ for every pair. Repeated squaring gives $2^{178}\equiv1\pmod{179}$ and $2^{25}\equiv1\pmod{601}$. Each row has distinct weights strictly between zero and $D$. Each $N_i$ is odd, so integral candidates are odd; the affine equations then force exact valuations because $r_{i+1}+Mk_i$ is odd. For $M>\max N_i$, all candidates are canonical and distinct. Hence the first three rows hold for $m\ge10$ and the last for $m\ge12$ (conservative thresholds).
+\begin{theorem}
+Let $\mathcal D$ denote exponents admitting expanding representative cycles. Then
+\[
+\liminf_{X\to\infty}\frac{|\mathcal D\cap[1,X]|}{X}\ge\frac5{89}.
+\]
+\end{theorem}
+\begin{proof}
+The three classes modulo 178 are disjoint. Since $\gcd(178,25)=1$, each intersects the class modulo 25 in exactly one class modulo 4450. Finite initial exclusions do not affect density. Inclusion-exclusion gives $3/178+1/25-3/4450=5/89$.
+\end{proof}
+\section{Computational cross-check and limitations}
+The accompanying classifier enumerates cyclic valuation and wrap patterns through length six. For $L\le6$, $2^T<3^L$ implies $t_i\le4$, so its alphabet through five is sufficient. Repeated patterns cannot describe primitive cycles, by uniqueness of the affine solution for the shorter pattern. The classifier reproduces the four rows above. The density theorem relies only on the explicit certificates, not on the completeness of the search.
+Along a recurring family $r_i/M\to W_i/D$, and the limiting equation is $x_{i+1}=3x_i/2^{t_i}-k_i$. The representative map is not integer Syracuse dynamics. No assertion about unrestricted natural density, divergence, or absence of genuine positive integer cycles follows. Permanent healing is false for this precise model. Novelty relative to published literature and independent peer review remain unverified.
+\end{document}
