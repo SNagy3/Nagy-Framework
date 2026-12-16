@@ -1,0 +1,8 @@
+# Future-minimum excursions
+In a divergent positive odd orbit, consecutive strict suffix minima m,m' satisfy m<m' and every intermediate state exceeds m'. Write n_j=(3^j m+N_j)/2^P_j, N_0=0, N_(j+1)=3N_j+2^P_j. Thus for 0<j<L,
+(2^T 3^j-2^P_j 3^L)m > 2^P_j N_L-2^T N_j.
+The endpoint gap g=m'-m is positive even and satisfies 2^T g=(3^L-2^T)m+N_L. Both endpoints are 3 mod 4, since their next valuation is 1, so g is divisible by 4. For L=1, m'=(3m+1)/2 and m' =3 mod4 implies m=7 mod8. For L>1, first valuation is 1 and last >=2, and m'<(3m+1)/2. For all L, m' <=(3m+1)/2. These restrictions do not imply boundedness.
+
+For any K, the positive integer m=2^(K+2)-1 realizes K+1 successive valuations equal to 1. The K consecutive increasing transitions among its first K+1 states have both endpoints 3 mod4. They satisfy every local excursion inequality (length one), although they are not certified global suffix minima. Thus local excursion conditions alone cannot impose a uniform bound on chain length. A global obstruction must use the entire future or a size-dependent bound strong enough to exclude infinite chains.
+
+Audit correction: prior reported computations were not supported by execution logs in the visible tool history. Treat their counts as unverified until independently run. The Phase XV example word (1,1,1,1,1,5) has N=665, D=295, but minimum 133/59<3, so it does not demonstrate cancellation among candidates satisfying the integer minimum lower bound 3. It does demonstrate cancellation with rational minimum ordering. No new computational execution claimed here.
