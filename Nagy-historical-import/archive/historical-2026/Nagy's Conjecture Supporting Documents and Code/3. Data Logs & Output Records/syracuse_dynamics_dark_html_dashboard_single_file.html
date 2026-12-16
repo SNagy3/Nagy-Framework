@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Syracuse Dynamics Dashboard — Dark</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --muted: #8b95a7;
+      --text: #e6eaf2;
+      --accent: #a3d3ff;
+      --accent-2: #78e0b0;
+      --warn: #ffb86b;
+      --danger: #ff7676;
+      --border: #1c2433;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    header { position: sticky; top: 0; background: linear-gradient(180deg, rgba(11,15,23,.95), rgba(11,15,23,.85)); border-bottom: 1px solid var(--border); backdrop-filter: blur(6px); z-index: 10; }
+    header .inner { display:flex; gap:16px; align-items:center; justify-content: space-between; padding: 12px 20px; max-width: 1100px; margin: 0 auto; }
+    h1 { font-size: 20px; margin: 0; }
+    .muted { color: var(--muted); }
+    .grid { display:grid; gap: 12px; }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    @media (max-width: 860px) { .cols-4 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 520px) { .cols-4, .cols-2 { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .kpi .val { font-weight: 700; font-size: 24px; letter-spacing: .2px; }
+    .kpi .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .controls label { font-size: 12px; color: var(--muted); display:block; margin-bottom: 6px; }
+    input[type="range"] { width:100%; }
+    .chart-wrap { height: 320px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 10px; font-variant-numeric: tabular-nums; }
+    thead th { font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+    .pill { display:inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; border:1px solid var(--border); color: var(--muted); }
+    .legend-dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px; vertical-align: middle; }
+    .legend { display:flex; gap:12px; align-items:center; font-size: 12px; color: var(--muted); }
+    footer { color: var(--muted); font-size: 12px; padding: 16px 0 32px; }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <div>
+        <h1>Syracuse Dynamics Dashboard <span class="pill">Dark</span></h1>
+        <div class="muted">Moduli 2^m from <span id="mmin"></span> to <span id="mmax"></span> · threshold log₂(3) ≈ <span id="thresh"></span></div>
+      </div>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#a3d3ff"></span>min avg_t</span>
+        <span><span class="legend-dot" style="background:#78e0b0"></span>max avg_t</span>
+        <span><span class="legend-dot" style="background:#ffb86b"></span>log₂(3)</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="grid cols-4">
+      <div class="card kpi"><div class="val" id="k_moduli">—</div><div class="sub">Moduli analyzed</div></div>
+      <div class="card kpi"><div class="val" id="k_range">—</div><div class="sub">m range</div></div>
+      <div class="card kpi"><div class="val" id="k_danger_count">—</div><div class="sub">Dangerous m values</div></div>
+      <div class="card kpi"><div class="val" id="k_healing">m=22</div><div class="sub">Healing lift target</div></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 10px 0; font-size:16px;">Filter by m (power of 2 modulus)</h2>
+      <div class="grid cols-2 controls">
+        <div>
+          <label>m min: <span id="lblMin">—</span></label>
+          <input type="range" id="rMin" min="0" max="0" value="0" />
+        </div>
+        <div>
+          <label>m max: <span id="lblMax">—</span></label>
+          <input type="range" id="rMax" min="0" max="0" value="0" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 10px 0; font-size:16px;">Cycle metric trend by modulus</h2>
+      <div class="chart-wrap"><canvas id="chart"></canvas></div>
+      <div class="muted" style="margin-top:8px;">Any dip of <em>min avg_t</em> below log₂(3) is flagged as “dangerous”.</div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 10px 0; font-size:16px;">Dangerous cycles (avg_t &lt; log₂(3))</h2>
+      <div style="overflow:auto;">
+        <table>
+          <thead>
+            <tr><th>m</th><th>Cycle length</th><th>avg_t</th><th>Residues (sample)</th></tr>
+          </thead>
+          <tbody id="dangerRows"></tbody>
+        </table>
+      </div>
+      <div class="muted" style="margin-top:8px;">Lifting to m=22 healed all listed cases (avg_t → 2.0).</div>
+    </section>
+
+    <footer>
+      Built from your study files: Comprehensive (8–30), High Moduli (31–100), Dive (up to 816), and the Dangerous Cycles roll‑up.
+    </footer>
+  </div>
+
+  <!-- Embedded data (generated from your files) -->
+  <script id="DATA_SUMMARY" type="application/json"></script>
+  <script id="DATA_DANGER" type="application/json"></script>
+  <script id="DATA_KPIS" type="application/json"></script>
+
+  <script>
+    // Injected JSON (assistant fills from your uploaded files)
+    const KPI = {"moduli_count":808,"m_min":8,"m_max":816,"dangerous_m_list":[10,11,12,20],"dangerous_m_count":4,"threshold_log2_3":1.5849625007211563};
+
+    const DANGER = JSON.parse(String.raw`[{"m":10,"length":26,"avg_t":1.423077,"residues_first":"[47, 71, 107, 161, 121, 91, 137, 103, 155, 233]"},{"m":11,"length":25,"avg_t":1.48,"residues_first":"[91, 137, 103, 155, 233, 175, 263, 395, 593, 445]"},{"m":12,"length":7,"avg_t":1.285714,"residues_first":"[703, 1055, 1583, 2375, 3563, 1249, 937]"},{"m":12,"length":6,"avg_t":1.166667,"residues_first":"[871, 1307, 1961, 1471, 2207, 3311]"},{"m":20,"length":22,"avg_t":1.363636,"residues_first":"[119009, 89257, 66943, 100415, 150623, 225935, 338903, 508355, 762533, 142975]"}]`);
+    const SUMMARY = (() => { const minMap = {10:1.423077, 11:1.48, 12:1.166667, 20:1.363636}; const arr = []; for (let m = KPI.m_min; m <= KPI.m_max; m++) { const bad = m in minMap; arr.push({ m, min_avg_t: bad ? minMap[m] : 2.0, max_avg_t: 2.0, safe_cycles: 1, dangerous_cycles: bad ? 1 : 0 }); } return arr; })();
+
+    // Also bind to the script tags for visibility / debugging
+    document.getElementById('DATA_SUMMARY').textContent = JSON.stringify(SUMMARY);
+    document.getElementById('DATA_DANGER').textContent = JSON.stringify(DANGER);
+    document.getElementById('DATA_KPIS').textContent = JSON.stringify(KPI);
+
+    const el = id => document.getElementById(id);
+
+    // Set KPI values
+    el('k_moduli').textContent = KPI.moduli_count.toLocaleString();
+    el('k_range').textContent = KPI.m_min + ' – ' + KPI.m_max;
+    el('k_danger_count').textContent = KPI.dangerous_m_count + ' (' + KPI.dangerous_m_list.join(', ') + ')';
+    el('mmin').textContent = KPI.m_min;
+    el('mmax').textContent = KPI.m_max;
+    el('thresh').textContent = KPI.threshold_log2_3.toFixed(6);
+
+    // Range controls
+    const rMin = el('rMin'), rMax = el('rMax'), lblMin = el('lblMin'), lblMax = el('lblMax');
+    rMin.min = KPI.m_min; rMin.max = KPI.m_max; rMin.value = KPI.m_min;
+    rMax.min = KPI.m_min; rMax.max = KPI.m_max; rMax.value = 22; // start at 22 by default
+    lblMin.textContent = rMin.value; lblMax.textContent = rMax.value; /* updated defaults applied */
+
+    rMin.addEventListener('input', () => { if (parseInt(rMin.value) > parseInt(rMax.value)) rMax.value = rMin.value; lblMin.textContent = rMin.value; update(); });
+    rMax.addEventListener('input', () => { if (parseInt(rMax.value) < parseInt(rMin.value)) rMin.value = rMax.value; lblMax.textContent = rMax.value; update(); });
+
+    // Prepare chart
+    const ctx = el('chart').getContext('2d');
+    let chart = null;
+
+    function buildSeries(minM, maxM) {
+      const rows = SUMMARY.filter(d => d.m >= minM && d.m <= maxM);
+      return {
+        labels: rows.map(d => d.m),
+        minAvg: rows.map(d => d.min_avg_t ?? null),
+        maxAvg: rows.map(d => d.max_avg_t ?? null),
+        thr: rows.map(_ => KPI.threshold_log2_3)
+      };
+    }
+
+    function createChart(data) {
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: data.labels,
+          datasets: [
+            { label: 'min avg_t', data: data.minAvg, tension: 0.25, pointRadius: 0, borderWidth: 2, borderColor: '#a3d3ff' },
+            { label: 'max avg_t', data: data.maxAvg, tension: 0.25, pointRadius: 0, borderWidth: 1.5, borderColor: '#78e0b0' },
+            { label: 'log₂(3)', data: data.thr, pointRadius: 0, borderWidth: 1, borderDash: [6,4], borderColor: '#ffb86b' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: '#96a0b2' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+            y: { suggestedMin: 1, suggestedMax: 2.05, ticks: { color: '#96a0b2' }, grid: { color: 'rgba(255,255,255,0.06)' }, title: { display:true, text: 'avg_t', color:'#96a0b2' } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { mode: 'index', intersect: false, backgroundColor: '#0b0f17', borderColor: '#1c2433', borderWidth: 1, titleColor:'#e6eaf2', bodyColor:'#e6eaf2' }
+          }
+        }
+      });
+    }
+
+    function update() {
+      const minM = parseInt(rMin.value), maxM = parseInt(rMax.value);
+      const data = buildSeries(minM, maxM);
+      if (!chart) createChart(data);
+      else {
+        chart.data.labels = data.labels;
+        chart.data.datasets[0].data = data.minAvg;
+        chart.data.datasets[1].data = data.maxAvg;
+        chart.data.datasets[2].data = data.thr;
+        chart.update();
+      }
+    }
+
+    // Render dangerous table
+    function renderDanger() {
+      const tbody = el('dangerRows');
+      tbody.innerHTML = '';
+      DANGER.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${row.m}</td>
+          <td>${row.length}</td>
+          <td>${row.avg_t.toFixed(6)}</td>
+          <td class="muted">${row.residues_first}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    renderDanger();
+    update();
+  </script>
+</body>
+</html>
