@@ -1,0 +1,22 @@
+=== Dangerous cycles at m=10 ===
+Cycle length 26, avg_t=1.423077, residues[:10]=[47, 71, 107, 161, 121, 91, 137, 103, 155, 233]
+  Lifted to m=22: 1 unique cycles, avg_t values=[2.0]
+  Healing occurred: True
+
+=== Dangerous cycles at m=11 ===
+Cycle length 25, avg_t=1.480000, residues[:10]=[91, 137, 103, 155, 233, 175, 263, 395, 593, 445]
+  Lifted to m=22: 1 unique cycles, avg_t values=[2.0]
+  Healing occurred: True
+
+=== Dangerous cycles at m=12 ===
+Cycle length 7, avg_t=1.285714, residues[:10]=[703, 1055, 1583, 2375, 3563, 1249, 937]
+  Lifted to m=22: 1 unique cycles, avg_t values=[2.0]
+  Healing occurred: True
+Cycle length 6, avg_t=1.166667, residues[:10]=[871, 1307, 1961, 1471, 2207, 3311]
+  Lifted to m=22: 1 unique cycles, avg_t values=[2.0]
+  Healing occurred: True
+
+=== Dangerous cycles at m=20 ===
+Cycle length 22, avg_t=1.363636, residues[:10]=[119009, 89257, 66943, 100415, 150623, 225935, 338903, 508355, 762533, 142975]
+  Lifted to m=22: 1 unique cycles, avg_t values=[2.0]
+  Healing occurred: True

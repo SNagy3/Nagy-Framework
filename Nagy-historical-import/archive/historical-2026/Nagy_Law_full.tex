@@ -1,0 +1,118 @@
+How is this for the newest revision?
+
+
+\documentclass[11pt]{article}
+\usepackage{amsmath, amsthm, amssymb}
+
+\title{Nagy's Law (Revised): \\
+Equidistribution and the 2-adic Mechanism Behind Healing}
+\author{Stephen Nagy \\ Collaborators}
+\date{September 2025}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{observation}{Observation}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{corollary}{Corollary}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+Consider the Syracuse (Collatz) dynamics on the odd residue classes modulo $2^m$. 
+For an odd residue $r$, define
+\[
+f(r) = \frac{3r+1}{2^{t(r)}}, 
+\qquad t(r) = v_2(3r+1).
+\]
+Every orbit in this finite functional graph eventually enters a directed cycle; its metric behavior is governed by the sequence of $t$-values attached to its nodes.
+
+\begin{definition}[Dangerous vs.~Safe]
+A cycle $C$ is \emph{dangerous} if its mean valuation
+\[
+\bar{t}(C) = \frac{1}{|C|}\sum_{r\in C} t(r)
+\]
+satisfies $\bar{t}(C) < \log_2 3$. Otherwise $C$ is \emph{safe}.
+\end{definition}
+
+Computationally, dangerous cycles appear only for small $m$; upon lifting the modulus, they disappear (“heal”). We explain this via a 2-adic frequency law and equidistribution.
+
+\section{The 2-adic Distribution Law}
+\begin{proposition}[2-adic frequency law]
+For odd integers $n$, the random variable $t = v_2(3n+1)$ satisfies
+\[
+\Pr(t=j) = 2^{-j}, \quad j\geq 1.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $j\geq 1$. The congruence $3n+1\equiv 0\pmod{2^j}$ has exactly one solution modulo $2^j$. 
+Among the $2^{m-1}$ odd residues mod $2^m$, exactly $2^{m-j}$ satisfy $t\geq j$. 
+Thus $\Pr(t\geq j)=2^{1-j}$, hence
+\[
+\Pr(t=j)=\Pr(t\geq j)-\Pr(t\geq j+1)=2^{1-j}-2^{-j}=2^{-j}.
+\]
+\end{proof}
+
+\begin{corollary}[Expected valuation]
+\[
+\mathbb{E}[t] = \sum_{j=1}^\infty j\,2^{-j} = 2.
+\]
+\end{corollary}
+
+\section{Finite Modulus Correction}
+Over all odd residues modulo $2^m$, the exact mean is
+\[
+\bar{t}_m = \sum_{j=1}^{m-1} j\,2^{-j} + m\,2^{-m} 
+= 2 - \frac{m+2}{2^m}.
+\]
+Thus $\bar{t}_m \to 2$ rapidly as $m\to\infty$. For example, $\bar{t}_{22}\approx 1.9999943$.
+
+\section{Equidistribution and Healing}
+Define the empirical measure of a cycle:
+\[
+\mu_C(j) = \frac{1}{|C|}\#\{ r\in C : t(r)=j\}.
+\]
+
+\begin{definition}[Equidistribution]
+A cycle $C$ is \emph{equidistributed} if $\mu_C(j)\approx 2^{-j}$ for all $j\geq 1$.
+\end{definition}
+
+\begin{observation}[Computational law]
+Dangerous cycles occur only at $m=10,11,12,20$ with $\bar{t}(C)<\log_2 3$. 
+By $m=22$, all such cycles lift to equidistributed ones with $\bar{t}(C)=2.000$. 
+No dangerous cycles exist for $m\geq 22$.
+\end{observation}
+
+\section{Nagy's Law (Revised)}
+\begin{conjecture}[Nagy’s Law]
+In the Syracuse dynamics modulo $2^m$:
+\begin{enumerate}
+\item Dangerous cycles arise precisely when $\mu_C$ deviates from the geometric law $2^{-j}$.
+\item After finitely many lifts (experimentally $\leq 12$), every cycle becomes equidistributed.
+\item Once equidistributed, $\bar{t}(C)=\mathbb{E}[t]=2$, hence every cycle is safe.
+\end{enumerate}
+\end{conjecture}
+
+\section{Worked Example}
+At $m=12$, the cycle
+\[
+C = \{871,1307,1961,1471,2207,3311\}, \quad \bar{t}(C)=1.166\ldots
+\]
+is dangerous. Its $t$-histogram is skewed (overweight in $t=1$).  
+When lifted to $m=22$, the refinements of these residues distribute across higher 2-adic classes so that
+\[
+\mu_C(j)\approx 2^{-j}, \quad \bar{t}(C)=2.000.
+\]
+This demonstrates healing via equidistribution.
+
+\section{Implications}
+\begin{itemize}
+\item \textbf{Mechanism:} Healing is the emergence of equidistribution, not just exceeding $\log_2 3$.
+\item \textbf{Exactness:} Once equidistributed, $\bar{t}=2$ holds with striking numerical precision.
+\item \textbf{Finite window:} All dangerous cycles observed healed within 12 lifts.
+\item \textbf{Collatz connection:} Any integer cycle, if it exists, must be safe and equidistributed. Thus the Collatz conjecture reduces to proving that no such non-trivial, equidistributed integer cycle exists.
+\end{itemize}
+
+\end{document}

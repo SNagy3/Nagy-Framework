@@ -1,0 +1,676 @@
+{
+  "files": [
+    {
+      "original": "=== COMPREHENSIVE SYRACUSE DYNAMICS 8-30 ===.txt",
+      "stored": "archive/historical-2026/=== COMPREHENSIVE SYRACUSE DYNAMICS 8-30 ===.txt",
+      "sha256": "82897b19d5cdfe4adadc63014d4001aea15b85fa70b28d2da76c4d897c207622"
+    },
+    {
+      "original": "=== Dangerous Cycles ===.txt",
+      "stored": "archive/historical-2026/=== Dangerous Cycles ===.txt",
+      "sha256": "b52332c9ed63d16dcc263d50c8c0999e2368a9d2916ddb868194a56031599e4c"
+    },
+    {
+      "original": "=== Deep Analysis of m=20 Dangerous Cycle ===.txt",
+      "stored": "archive/historical-2026/=== Deep Analysis of m=20 Dangerous Cycle ===.txt",
+      "sha256": "79baf64d1ebbf5cc63a433d92d08c428c85e256d4e9346b9bdf51d5e8a22a993"
+    },
+    {
+      "original": "=== SYRACUSE DYNAMICS STUDY 816 ===.txt",
+      "stored": "archive/historical-2026/=== SYRACUSE DYNAMICS STUDY 816 ===.txt",
+      "sha256": "91c1e93fcbebdec6143b5ddf46fa6725bb111b2660e9bc8b81c05da767b9876e"
+    },
+    {
+      "original": "=== SYRACUSE DYNAMICS STUDY FOR HIGH 31_100 ===.txt",
+      "stored": "archive/historical-2026/=== SYRACUSE DYNAMICS STUDY FOR HIGH 31_100 ===.txt",
+      "sha256": "4ebc43b6afe1f4b567cbd55a319be3fad4e69483f4143e034b4d00fafb286f7a"
+    },
+    {
+      "original": "ALL_DATA.csv",
+      "stored": "archive/historical-2026/ALL_DATA.csv",
+      "sha256": "4e07cf7f584f9f3068751b545cad550706fc71cdeabc74c63958d5add085a43f"
+    },
+    {
+      "original": "ALL_DATA.jsonl",
+      "stored": "archive/historical-2026/ALL_DATA.jsonl",
+      "sha256": "42ce7988b623ac8384bfd5fb1559a8de252ff2526de74384c76c4e340ecf3f6e"
+    },
+    {
+      "original": "ALL_DATA_TAIL.csv",
+      "stored": "archive/historical-2026/ALL_DATA_TAIL.csv",
+      "sha256": "e5d6aad79247f982c0e5b322f52d7f8ac4b498d810a87d55e149cb1a4e749942"
+    },
+    {
+      "original": "ALL_edges.csv",
+      "stored": "archive/historical-2026/ALL_edges.csv",
+      "sha256": "7e12f26a4087f2cb60f0c495bf7d9dfb414631c4c36199c3cbe0e585106a9dee"
+    },
+    {
+      "original": "ALL_nodes.csv",
+      "stored": "archive/historical-2026/ALL_nodes.csv",
+      "sha256": "c001df41515bde7b1745f1448f37deae234e7d1e3c2ff19944372c6ad714b110"
+    },
+    {
+      "original": "C - The Collatz Conjecture_ A Computational Resolution via Syracuse Dynamics and Finite-State Lifting.pdf",
+      "stored": "archive/historical-2026/C - The Collatz Conjecture_ A Computational Resolution via Syracuse Dynamics and Finite-State Lifting.pdf",
+      "sha256": "c16cec19af8f24ca3bbfa66fa17a39105eac649676b6ae841ee1b3f9a9d75732"
+    },
+    {
+      "original": "Collatz Proof.txt",
+      "stored": "archive/historical-2026/Collatz Proof.txt",
+      "sha256": "ca1946d1cc16bb91102c7e89602e06560a57e2c3c5ce7c81276ee079614b63ad"
+    },
+    {
+      "original": "Collatz_conjecture.pdf",
+      "stored": "archive/historical-2026/Collatz_conjecture.pdf",
+      "sha256": "46d6d7bbb87de986853dc91ab3767428770d95f83f55d5db75726c4269893482"
+    },
+    {
+      "original": "collatz_cycles.py",
+      "stored": "archive/historical-2026/collatz_cycles.py",
+      "sha256": "aad6d70e58f0be1571a3cf5ef9ba9ac9ea9853128f4575bbf88e50e251aa0760"
+    },
+    {
+      "original": "Continued_Fraction_Expansion.py",
+      "stored": "archive/historical-2026/Continued_Fraction_Expansion.py",
+      "sha256": "20f6fd8892860cefde65769dd3a49a96af6b24fbe70cfd33342d529e96a93e80"
+    },
+    {
+      "original": "Dangerous_Cycle_Analyzer.py",
+      "stored": "archive/historical-2026/Dangerous_Cycle_Analyzer.py",
+      "sha256": "e4b4dd4d2f37fabbb8426eb88ae73feaebaabe201e375f7ca207b3373bad3107"
+    },
+    {
+      "original": "Deep_Look.py",
+      "stored": "archive/historical-2026/Deep_Look.py",
+      "sha256": "2a7dee7ce23568d3ef8047c0894a18a1ad1eab65b78cba28267f788739fc91c9"
+    },
+    {
+      "original": "DRAFT to Counterpoint to the Collatz Conjecture.txt",
+      "stored": "archive/historical-2026/DRAFT to Counterpoint to the Collatz Conjecture.txt",
+      "sha256": "edb1ad27fb10332584640a6f277805ca8163d4b9d2aa18b57fabc29d767f753b"
+    },
+    {
+      "original": "edges_for_gephi.csv",
+      "stored": "archive/historical-2026/edges_for_gephi.csv",
+      "sha256": "6ae5709b4880acc90162c1c6f221c33c64a32821fc07730e1d3361bfff757776"
+    },
+    {
+      "original": "Filling the Theoretical Gaps in Nagy's Conjecture.pdf",
+      "stored": "archive/historical-2026/Filling the Theoretical Gaps in Nagy's Conjecture.pdf",
+      "sha256": "d5605834967787b77f17c7e019dadc182e238740e43528a109a52905ec68c350"
+    },
+    {
+      "original": "graph.py",
+      "stored": "archive/historical-2026/graph.py",
+      "sha256": "e3cebd3a0e5e842a15d130a98583bbeabf5230bdc18c5e23c0d6447e9cdbc42d"
+    },
+    {
+      "original": "healing.py",
+      "stored": "archive/historical-2026/healing.py",
+      "sha256": "688807c763805acea2dfb2223ceecb4c47ff81358bfdc4c2c62177926c8088dc"
+    },
+    {
+      "original": "healing_report.csv",
+      "stored": "archive/historical-2026/healing_report.csv",
+      "sha256": "8d5a2ebd628a76f5bb90d15360a1140988021aaf2288755257016991e3ea54f5"
+    },
+    {
+      "original": "Integer_Cycle_Checker.py",
+      "stored": "archive/historical-2026/Integer_Cycle_Checker.py",
+      "sha256": "82f581661b9be828b93bdcfd9a5e0ef176d973444592b5bb05d76f6ccb0e2f79"
+    },
+    {
+      "original": "lift_tree_explorer.py",
+      "stored": "archive/historical-2026/lift_tree_explorer.py",
+      "sha256": "2fb007158c1573f0985384ac1c9720b64c210d3453563080eaf22e557048cbc1"
+    },
+    {
+      "original": "m10_dangerous_edges.csv",
+      "stored": "archive/historical-2026/m10_dangerous_edges.csv",
+      "sha256": "60f69724f107b382c488e86c50f4b0bddc5ccd94bcdd3162d590176ea8212448"
+    },
+    {
+      "original": "m10_dangerous_nodes.csv",
+      "stored": "archive/historical-2026/m10_dangerous_nodes.csv",
+      "sha256": "791bf8fbef4e64823af0ed92c4f04d8ebfddba25d9269c2db89a6e6e3e2d1248"
+    },
+    {
+      "original": "m10_dangerous_tail_edges.csv",
+      "stored": "archive/historical-2026/m10_dangerous_tail_edges.csv",
+      "sha256": "ca0289ef7f77309395882c5187a982b0809bb5b978d8eacd23cd7d6dd259c491"
+    },
+    {
+      "original": "m10_dangerous_tail_nodes.csv",
+      "stored": "archive/historical-2026/m10_dangerous_nodes.csv",
+      "sha256": "791bf8fbef4e64823af0ed92c4f04d8ebfddba25d9269c2db89a6e6e3e2d1248",
+      "duplicate": true
+    },
+    {
+      "original": "m10_dangerous_tail_tree.json",
+      "stored": "archive/historical-2026/m10_dangerous_tail_tree.json",
+      "sha256": "4c1eea79f3d616c72ab856feb02d8cc91a3fef68b38596b56df6a7dd6e5c805f"
+    },
+    {
+      "original": "m10_dangerous_tree.json",
+      "stored": "archive/historical-2026/m10_dangerous_tree.json",
+      "sha256": "765dff94efc2de642d23762f8cf6b742e93fc16bbccdde7765c55efd82d96028"
+    },
+    {
+      "original": "m11_dangerous_edges.csv",
+      "stored": "archive/historical-2026/m11_dangerous_edges.csv",
+      "sha256": "27291686636a69f11b92ea161dd36f1d333bc75af7a5f48a8e4fb25a65ef9d1d"
+    },
+    {
+      "original": "m11_dangerous_nodes.csv",
+      "stored": "archive/historical-2026/m11_dangerous_nodes.csv",
+      "sha256": "e054cfc6094462e1891f0c9b34e6b6d43f0993caa6c837dc5c793037619a04d9"
+    },
+    {
+      "original": "m11_dangerous_tail_edges.csv",
+      "stored": "archive/historical-2026/m11_dangerous_tail_edges.csv",
+      "sha256": "bbe7bcfc66cce45d49b56f08cb1dcbb105f9d015a2a43cf718d66c1b2e75d0b9"
+    },
+    {
+      "original": "m11_dangerous_tail_nodes.csv",
+      "stored": "archive/historical-2026/m11_dangerous_nodes.csv",
+      "sha256": "e054cfc6094462e1891f0c9b34e6b6d43f0993caa6c837dc5c793037619a04d9",
+      "duplicate": true
+    },
+    {
+      "original": "m11_dangerous_tail_tree.json",
+      "stored": "archive/historical-2026/m11_dangerous_tail_tree.json",
+      "sha256": "48ee0f1b513d438d46dba5d58457413b5df1c744107b4c0186337aee99b4e15f"
+    },
+    {
+      "original": "m11_dangerous_tree.json",
+      "stored": "archive/historical-2026/m11_dangerous_tree.json",
+      "sha256": "3b4cf416d280358468d2b38c26e17ffd57953656d3a4e8eb6b278e09db5bcc78"
+    },
+    {
+      "original": "m12_all_edges.csv",
+      "stored": "archive/historical-2026/m12_all_edges.csv",
+      "sha256": "ec124ceabddafe2708f380ad23183172f050dba4c64672895447e609d7c2e702"
+    },
+    {
+      "original": "m12_all_nodes.csv",
+      "stored": "archive/historical-2026/m12_all_nodes.csv",
+      "sha256": "30ba160a5e81889b2e31c561d353c9b51a99d03f45ce364c214f97d429b4d824"
+    },
+    {
+      "original": "m12_all_tree.json",
+      "stored": "archive/historical-2026/m12_all_tree.json",
+      "sha256": "bef5f70c313ebcda9088a07517878d37b378504deeb4dd92aa720624b2d6997b"
+    },
+    {
+      "original": "m12_dangerous_depth0_edges.csv",
+      "stored": "archive/historical-2026/m12_dangerous_depth0_edges.csv",
+      "sha256": "0ca06db95f183e5f8aa18a4fa16259b5422f88450a6585f8e892959a187f3536"
+    },
+    {
+      "original": "m12_dangerous_depth0_nodes.csv",
+      "stored": "archive/historical-2026/m12_dangerous_depth0_nodes.csv",
+      "sha256": "048de99a37c6759879142235cc2fc4989be49fd72c37f97e595b54d868322b08"
+    },
+    {
+      "original": "m12_dangerous_depth0_tree.json",
+      "stored": "archive/historical-2026/m12_dangerous_depth0_tree.json",
+      "sha256": "fcffa34789fe437fe0c8bbbcdc12916cf0599dcd9965fc458e74619ff2fd1a67"
+    },
+    {
+      "original": "m12_dangerous_edges.csv",
+      "stored": "archive/historical-2026/m12_dangerous_edges.csv",
+      "sha256": "70a83b25cbd02dca0bec000d3141158b74a3bdf05b34f2a100d1ca212c3b8a06"
+    },
+    {
+      "original": "m12_dangerous_nodes.csv",
+      "stored": "archive/historical-2026/m12_dangerous_nodes.csv",
+      "sha256": "0505266c5935655095d0743d70ad1725b2fffd279e67367d37870c670f122d75"
+    },
+    {
+      "original": "m12_dangerous_tail_edges.csv",
+      "stored": "archive/historical-2026/m12_dangerous_tail_edges.csv",
+      "sha256": "291bacbbbbfa5572b89cb88146b81c8b3b5345235bd659e3162485d287635ac2"
+    },
+    {
+      "original": "m12_dangerous_tail_nodes.csv",
+      "stored": "archive/historical-2026/m12_dangerous_nodes.csv",
+      "sha256": "0505266c5935655095d0743d70ad1725b2fffd279e67367d37870c670f122d75",
+      "duplicate": true
+    },
+    {
+      "original": "m12_dangerous_tail_tree.json",
+      "stored": "archive/historical-2026/m12_dangerous_tail_tree.json",
+      "sha256": "b8bf0529d4de4f4f03b00228ef77f0a31d1926d89b39327976829c658198cec1"
+    },
+    {
+      "original": "m12_dangerous_tree.json",
+      "stored": "archive/historical-2026/m12_dangerous_tree.json",
+      "sha256": "b53ff24fe55c06e52bfcc6707db18a682cca4808dcc4534e590bc1d6c073d3e2"
+    },
+    {
+      "original": "m12_example_edges.csv",
+      "stored": "archive/historical-2026/m12_example_edges.csv",
+      "sha256": "feb67ce1fd3a10cbd6377bcbd37d775336b5f1052796b071b7d16512979e2890"
+    },
+    {
+      "original": "m12_example_nodes.csv",
+      "stored": "archive/historical-2026/m12_example_nodes.csv",
+      "sha256": "c1c5535b1c7d4d291954714fe46e0e7427ed8ad1aa1a98c10481ff99dbede137"
+    },
+    {
+      "original": "m12_example_tail_edges.csv",
+      "stored": "archive/historical-2026/m12_example_tail_edges.csv",
+      "sha256": "8b85c9803067f6dfea5e1448c6f1e76a6859266b77919e815fdc31deaa5fa1ca"
+    },
+    {
+      "original": "m12_example_tail_nodes.csv",
+      "stored": "archive/historical-2026/m12_example_nodes.csv",
+      "sha256": "c1c5535b1c7d4d291954714fe46e0e7427ed8ad1aa1a98c10481ff99dbede137",
+      "duplicate": true
+    },
+    {
+      "original": "m12_example_tail_tree.json",
+      "stored": "archive/historical-2026/m12_example_tail_tree.json",
+      "sha256": "f83f09ef7187962db9c5ee09c7742b4d0b168d223f58edece577a5faa6df5dce"
+    },
+    {
+      "original": "m12_example_tree - Copy.json",
+      "stored": "archive/historical-2026/m12_example_tree - Copy.json",
+      "sha256": "f2d96f549c68301b45c2cd0aa4b0806413e7bfc6aa97fcd2cd508ce6da7f92ea"
+    },
+    {
+      "original": "m12_example_tree.json",
+      "stored": "archive/historical-2026/m12_example_tree - Copy.json",
+      "sha256": "f2d96f549c68301b45c2cd0aa4b0806413e7bfc6aa97fcd2cd508ce6da7f92ea",
+      "duplicate": true
+    },
+    {
+      "original": "m12_len7_edges.csv",
+      "stored": "archive/historical-2026/m12_len7_edges.csv",
+      "sha256": "028c32038bbde566abaca957875dafb588dc50132deed53ff7d186d19f437a75"
+    },
+    {
+      "original": "m12_len7_nodes.csv",
+      "stored": "archive/historical-2026/m12_len7_nodes.csv",
+      "sha256": "df7493df7a98582083ffd98fb2b67c942c4e21e721f93e8c29506ebf3510b1f6"
+    },
+    {
+      "original": "m12_len7_tree - Copy.json",
+      "stored": "archive/historical-2026/m12_len7_tree - Copy.json",
+      "sha256": "48124067c9e8bd4dffe30d4f8193bd6e229b98017d5a96f81fa77d41de25ea36"
+    },
+    {
+      "original": "m12_len7_tree.json",
+      "stored": "archive/historical-2026/m12_len7_tree - Copy.json",
+      "sha256": "48124067c9e8bd4dffe30d4f8193bd6e229b98017d5a96f81fa77d41de25ea36",
+      "duplicate": true
+    },
+    {
+      "original": "m20_dangerous_edges.csv",
+      "stored": "archive/historical-2026/m20_dangerous_edges.csv",
+      "sha256": "8fdd37be86c9fd9b867750961309657b9ee722533603fc390bf58a308fe9e4cf"
+    },
+    {
+      "original": "m20_dangerous_nodes.csv",
+      "stored": "archive/historical-2026/m20_dangerous_nodes.csv",
+      "sha256": "05a444740f2a985bd2131f3182379fad985f3c879e63f4fbc62554fe83471808"
+    },
+    {
+      "original": "m20_dangerous_tree.json",
+      "stored": "archive/historical-2026/m20_dangerous_tree.json",
+      "sha256": "744219c8075659cf528fab7918c5b93744d90c368fc34a28e867405b42d043b4"
+    },
+    {
+      "original": "make_healing_report.py",
+      "stored": "archive/historical-2026/make_healing_report.py",
+      "sha256": "f4ead6fcdd5c7cb30f1202f59ad4160b678a23adc624a0c0575d3927d3d9db16"
+    },
+    {
+      "original": "Modular_Obstructions_Checker.py",
+      "stored": "archive/historical-2026/Modular_Obstructions_Checker.py",
+      "sha256": "84167ee64730ff1e0ec2548302f2f1c7efb3d8172c20a5f6b14b7bfb9a3e5e22"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/2-Adic Statistical Approach.pdf",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/2-Adic Statistical Approach.pdf",
+      "sha256": "4bc35a137eedf898b3943c3feaff1b76cfdc31cf97c0fd9d5854666b984cc692"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/Nagys_Conjecture.pdf",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/Nagys_Conjecture.pdf",
+      "sha256": "c91f9ead94418290215c8563f2beef1ff28e9b6012679ffca1817971f4618249"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/Nagys_Conjecture9-1-25.tex",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/Nagys_Conjecture9-1-25.tex",
+      "sha256": "b60cb016a6dcb8171c0e84e87a41391d6f7a7a80d95d8c6302a65e471e388102"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/NC2.pdf",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/2-Adic Statistical Approach.pdf",
+      "sha256": "4bc35a137eedf898b3943c3feaff1b76cfdc31cf97c0fd9d5854666b984cc692",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/NC2.tex",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/NC2.tex",
+      "sha256": "97f7fc5e6e12803a678b6ae87ade1b7ace6d11363a0ff2afe118c445ec83d149"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/The Complete Nagy Framework_ A Proof of the Collatz Conjecture.pdf",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/The Complete Nagy Framework_ A Proof of the Collatz Conjecture.pdf",
+      "sha256": "78580823a7570704b55d4a5846093f70af235d4afeec20dac984c575b07d476f"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/Version_3.0_9-6-25.tex.txt",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/Version_3.0_9-6-25.tex.txt",
+      "sha256": "5c1830a5a25a95ed4161288811414d33415ec5108d4af6a79a1cd47de404cc04"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/chi_squared_calculator.py",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/chi_squared_calculator.py",
+      "sha256": "c6b069b484cb362ecbab40f37e544986fa1d9750713bec5326000b7563b0a08e"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/Continued_Fraction_Expansion.py",
+      "stored": "archive/historical-2026/Continued_Fraction_Expansion.py",
+      "sha256": "20f6fd8892860cefde65769dd3a49a96af6b24fbe70cfd33342d529e96a93e80",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/Dangerous_Cycle_Analyzer.py",
+      "stored": "archive/historical-2026/Dangerous_Cycle_Analyzer.py",
+      "sha256": "e4b4dd4d2f37fabbb8426eb88ae73feaebaabe201e375f7ca207b3373bad3107",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/divisibility_checker.py",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/divisibility_checker.py",
+      "sha256": "e01762a44f2f08112bfdc4af4fce435a308386fbbae7bd1bab3c5bf42f913f8c"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/Integer_Cycle_Checker.py",
+      "stored": "archive/historical-2026/Integer_Cycle_Checker.py",
+      "sha256": "82f581661b9be828b93bdcfd9a5e0ef176d973444592b5bb05d76f6ccb0e2f79",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/Modular_Obstructions_Checker.py",
+      "stored": "archive/historical-2026/Modular_Obstructions_Checker.py",
+      "sha256": "84167ee64730ff1e0ec2548302f2f1c7efb3d8172c20a5f6b14b7bfb9a3e5e22",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/syracuse_analysis_1_1000.py",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/syracuse_analysis_1_1000.py",
+      "sha256": "2da20e1fa5ae9b39f0b31ba4dad41e9a6a0c18b72f50158bb4427154f742146e"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/theorem6_solver.py",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/theorem6_solver.py",
+      "sha256": "c50b933e839e959e2c7cb405b8852751345c1d74491033dfb80687948e59bf65"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/theorem6_solver_final.py",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/theorem6_solver_final.py",
+      "sha256": "87189aaaf7ceab84c5314d748ea77ea84943d62b5104e99a5ba7370ea8eb8aac"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/theorem6_solver_patched.py",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/theorem6_solver_patched.py",
+      "sha256": "1acff5b92569ac097d2a68cbcea23a0a52b8857358a3ee97c915691a46234573"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/ultra_fast_syracuse.py",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/2. Python Scripts/ultra_fast_syracuse.py",
+      "sha256": "3cc3e09537290988bab153e742f5152c849c3ab82c2cf17662bc06733a0cea37"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/Dangerous Cycles.txt",
+      "stored": "archive/historical-2026/=== Dangerous Cycles ===.txt",
+      "sha256": "b52332c9ed63d16dcc263d50c8c0999e2368a9d2916ddb868194a56031599e4c",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/enhanced_syracuse_analyzer.py",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/enhanced_syracuse_analyzer.py",
+      "sha256": "1d4d6b54bd6a19ee40c75c201bbfc52ff8d71fcb8eacdebbe75525eb689305a9"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/optimized_syracuse_analyzer.py",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/optimized_syracuse_analyzer.py",
+      "sha256": "2754f60064231d5c8ece7c379e13e98cfe7d4972d939dcac25e5cc8145acb65d"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/Syracuse_Dynamics_Comprehensive_8-30.txt",
+      "stored": "archive/historical-2026/=== COMPREHENSIVE SYRACUSE DYNAMICS 8-30 ===.txt",
+      "sha256": "82897b19d5cdfe4adadc63014d4001aea15b85fa70b28d2da76c4d897c207622",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/syracuse_dynamics_dark_html_dashboard_single_file.html",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/syracuse_dynamics_dark_html_dashboard_single_file.html",
+      "sha256": "0e15f244252e7247749ec23b28e6df5aa67e13f2f5c3979f06372f7097c3e985"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/Syracuse_Dynamics_Dive_Up_To_816.txt",
+      "stored": "archive/historical-2026/=== SYRACUSE DYNAMICS STUDY 816 ===.txt",
+      "sha256": "91c1e93fcbebdec6143b5ddf46fa6725bb111b2660e9bc8b81c05da767b9876e",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/Syracuse_Dynamics_Study_High_Moduli_31-100.txt",
+      "stored": "archive/historical-2026/=== SYRACUSE DYNAMICS STUDY FOR HIGH 31_100 ===.txt",
+      "sha256": "4ebc43b6afe1f4b567cbd55a319be3fad4e69483f4143e034b4d00fafb286f7a",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/syracuse_ultimate.py",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/syracuse_ultimate.py",
+      "sha256": "1a9d396ec3b3e5d62487e3a2021f0833d5ea3b83cc4fd0ee1f0825d63f43edee"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/true.py",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/3. Data Logs & Output Records/true.py",
+      "sha256": "f4e8d7c856777dcb2c953ffb204bb2adc8981e8a996b171d85ea8ca0c9803096"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/m12_cycle_L6.csv",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/m12_cycle_L6.csv",
+      "sha256": "a73759af1a6572ec9d2f9abfb1809251f40c3f1e116ee4facefb7e2c9cc4b042"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/m20_cycle_L22.csv",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/m20_cycle_L22.csv",
+      "sha256": "8809f862d28d3b3b99fcb4f8aa0c52ee5777d2055a51b0c426fd36fb0254cc24"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/master_nagy_collatz.tex",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/master_nagy_collatz.tex",
+      "sha256": "631d987abe8fe52555282243e24ce1be10678b261c230b8c4c529a33772a0ff7"
+    },
+    {
+      "original": "Nagy's Conjecture Supporting Documents and Code/README.md",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/README.md",
+      "sha256": "5b58331b46ec06a46538f88c235114e92c4eea4a7c2b6ceaa7376125ce3886b9"
+    },
+    {
+      "original": "Nagys_Conjecture.pdf",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/Nagys_Conjecture.pdf",
+      "sha256": "c91f9ead94418290215c8563f2beef1ff28e9b6012679ffca1817971f4618249",
+      "duplicate": true
+    },
+    {
+      "original": "Nagys_Conjecture9-1-25.tex",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/Nagys_Conjecture9-1-25.tex",
+      "sha256": "b60cb016a6dcb8171c0e84e87a41391d6f7a7a80d95d8c6302a65e471e388102",
+      "duplicate": true
+    },
+    {
+      "original": "Nagys_Law.tex",
+      "stored": "archive/historical-2026/Nagys_Law.tex",
+      "sha256": "c74e317f1a556a28b3d442e72544faf87261e6bd2b7897f7721c6d0bfadd8267"
+    },
+    {
+      "original": "Nagy_Healing.pdf",
+      "stored": "archive/historical-2026/Nagy_Healing.pdf",
+      "sha256": "fc5551883a80ae7b16ca028fb6001b09d0963820de5ad3575130447f8b000a8c"
+    },
+    {
+      "original": "Nagy_Healing.tex",
+      "stored": "archive/historical-2026/Nagy_Healing.tex",
+      "sha256": "c5c6a110b619d6bd8e72795e9a49fa6ed6a37a3ee9ef20944cc46b798a368640"
+    },
+    {
+      "original": "Nagy_Healing_Paper.pdf",
+      "stored": "archive/historical-2026/Nagy_Healing_Paper.pdf",
+      "sha256": "beac3527c295cae44990ac2b256312aedd98348304bd0ea6cd4828776c649507"
+    },
+    {
+      "original": "Nagy_Healing_Paper.tex",
+      "stored": "archive/historical-2026/Nagy_Healing.tex",
+      "sha256": "c5c6a110b619d6bd8e72795e9a49fa6ed6a37a3ee9ef20944cc46b798a368640",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy_Healing_v2.pdf",
+      "stored": "archive/historical-2026/Nagy_Healing_v2.pdf",
+      "sha256": "7c511f8e8f8215cda37133a758d5e52817edc1c2af8b725ea52e1f711a537a95"
+    },
+    {
+      "original": "Nagy_Healing_v2.tex",
+      "stored": "archive/historical-2026/Nagy_Healing.tex",
+      "sha256": "c5c6a110b619d6bd8e72795e9a49fa6ed6a37a3ee9ef20944cc46b798a368640",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy_Law.tex",
+      "stored": "archive/historical-2026/Nagy_Law.tex",
+      "sha256": "a004e4200b0909fd76b2697b9c8fc0a9c6b5d4201540a87b41fbbd392fc94d1d"
+    },
+    {
+      "original": "Nagy_Law_full.pdf",
+      "stored": "archive/historical-2026/Nagy_Law_full.pdf",
+      "sha256": "e6cc23110807c9450e755da4195bcfd4a29aa9c5245d930658fdfd29583c1dea"
+    },
+    {
+      "original": "Nagy_Law_full.tex",
+      "stored": "archive/historical-2026/Nagy_Law_full.tex",
+      "sha256": "70c24d39310e5f5ee8c1afb57bba2353ff19eabed2388b889b2a990f7e725603"
+    },
+    {
+      "original": "Nagy_Law_revision.pdf",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/Nagys_Conjecture.pdf",
+      "sha256": "c91f9ead94418290215c8563f2beef1ff28e9b6012679ffca1817971f4618249",
+      "duplicate": true
+    },
+    {
+      "original": "Nagy_Law_revision.tex",
+      "stored": "archive/historical-2026/Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/Nagys_Conjecture9-1-25.tex",
+      "sha256": "b60cb016a6dcb8171c0e84e87a41391d6f7a7a80d95d8c6302a65e471e388102",
+      "duplicate": true
+    },
+    {
+      "original": "paper_table_cycle_catalog.csv",
+      "stored": "archive/historical-2026/paper_table_cycle_catalog.csv",
+      "sha256": "71a8efade87d880924c3732fb12ded2e6f6bcc671f686ff22cd1ceaaf331d5e5"
+    },
+    {
+      "original": "paper_table_edges_weighted.csv",
+      "stored": "archive/historical-2026/paper_table_edges_weighted.csv",
+      "sha256": "e7ef4e48cf1abc368d1812a7c422d566e721b05e4016d463a77f614099163842"
+    },
+    {
+      "original": "paper_table_edges_weighted_with_tail.csv",
+      "stored": "archive/historical-2026/paper_table_edges_weighted_with_tail.csv",
+      "sha256": "3fbe272befe3145db4eb6a279915a77b953f4888532956415498649d8f751cc8"
+    },
+    {
+      "original": "paper_table_level_summary.csv",
+      "stored": "archive/historical-2026/paper_table_level_summary.csv",
+      "sha256": "0028f3ed2fbb3c2378ff366cd765e5de44860dd6722bfd1e8a2aa764c9e5978a"
+    },
+    {
+      "original": "paper_table_level_summary_with_tail.csv",
+      "stored": "archive/historical-2026/paper_table_level_summary_with_tail.csv",
+      "sha256": "7d30d0fc1f64efb01984bd58fc343a50ace240d431e2014b91ee714e6f8871a7"
+    },
+    {
+      "original": "paper_table_run_summary.csv",
+      "stored": "archive/historical-2026/paper_table_run_summary.csv",
+      "sha256": "838e2cc99c013bf136dd0231022fdba85ee5dda713794eafe017b3aca293efd6"
+    },
+    {
+      "original": "paper_table_run_summary_with_tail.csv",
+      "stored": "archive/historical-2026/paper_table_run_summary_with_tail.csv",
+      "sha256": "abc0334e11ffe7c076f891de863e830cf45971ae58c2d24e7ca5db0a840b6771"
+    },
+    {
+      "original": "paper_table_transition_tail.csv",
+      "stored": "archive/historical-2026/paper_table_transition_tail.csv",
+      "sha256": "11c29ef6917430dd725aed4e90044d07d3600a3c17632026debd54bbeee31321"
+    },
+    {
+      "original": "reanalyze_m20.py",
+      "stored": "archive/historical-2026/reanalyze_m20.py",
+      "sha256": "34860744719dff86759e684a1b137f61543abc6353fb5164a1923d16fd9d7e52"
+    },
+    {
+      "original": "syracuse_analysis.py",
+      "stored": "archive/historical-2026/syracuse_analysis.py",
+      "sha256": "e0aa0147b2f58217fd409a69b476cb9f2c7cb111fe42900f6cbd08697843096f"
+    },
+    {
+      "original": "syracuse_analysis_1_1000.py",
+      "stored": "archive/historical-2026/syracuse_analysis_1_1000.py",
+      "sha256": "77a837b2fde87a05f73673da366883df1e0266f369c0b436182b25a1a2c21329"
+    },
+    {
+      "original": "latest-upload/Nagy_Healing.pdf",
+      "stored": "archive/historical-2026/Nagy_Healing.pdf",
+      "sha256": "fc5551883a80ae7b16ca028fb6001b09d0963820de5ad3575130447f8b000a8c"
+    },
+    {
+      "original": "latest-upload/Nagy_Healing_v2.tex",
+      "stored": "archive/historical-2026/Nagy_Healing.tex",
+      "sha256": "c5c6a110b619d6bd8e72795e9a49fa6ed6a37a3ee9ef20944cc46b798a368640"
+    }
+  ],
+  "excluded": [
+    "ALL_DATA.jsonl.gz",
+    "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/241f4c8f-2e7f-4fa6-9a67-5a5e65eeab83",
+    "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/bd9515af-cd6f-4787-975e-07b32c4981ec",
+    "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/Collatz_Conjecture_Wiki.pdf",
+    "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/NC2.aux",
+    "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/NC2.log",
+    "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/NC2.out",
+    "Nagy's Conjecture Supporting Documents and Code/1. Main Paper & Backround Reference/NC2.synctex.gz",
+    "Nagy's Conjecture Supporting Documents and Code.rar",
+    "Nagy_Healing.aux",
+    "Nagy_Healing.log",
+    "Nagy_Healing.out",
+    "Nagy_Healing.synctex.gz",
+    "Nagy_Healing.toc",
+    "Nagy_Healing_Paper.aux",
+    "Nagy_Healing_Paper.log",
+    "Nagy_Healing_Paper.out",
+    "Nagy_Healing_Paper.synctex.gz",
+    "Nagy_Healing_Paper.toc",
+    "Nagy_Healing_v2.aux",
+    "Nagy_Healing_v2.log",
+    "Nagy_Healing_v2.out",
+    "Nagy_Healing_v2.synctex.gz",
+    "Nagy_Healing_v2.toc",
+    "Nagy_Law.log",
+    "Nagy_Law_full.aux",
+    "Nagy_Law_full.log",
+    "Nagy_Law_full.synctex.gz",
+    "Nagy_Law_revision.aux",
+    "Nagy_Law_revision.log",
+    "Nagy_Law_revision.synctex.gz",
+    "tex file errors.txt",
+    "__pycache__/reanalyze_m20.cpython-312.pyc",
+    "__pycache__/syracuse_analysis.cpython-312.pyc"
+  ]
+}

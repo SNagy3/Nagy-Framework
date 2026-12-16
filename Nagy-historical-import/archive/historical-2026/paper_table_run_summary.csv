@@ -1,0 +1,9 @@
+run_id,base_m,max_m,dangerous_at_base,last_dangerous_m,first_fully_safe_m,node_rows,edge_rows,terminal_cycles_at_max_m
+m10_dangerous,10,22,1,11,12.0,14,14,1
+m11_dangerous,11,22,1,11,12.0,12,11,1
+m12_all,12,22,2,12,13.0,13,30,1
+m12_dangerous,12,22,2,12,13.0,12,20,1
+m12_dangerous_depth0,12,12,2,12,,2,0,"703,1055,1583,2375,3563,1249,937|871,1307,1961,1471,2207,3311"
+m12_example,12,22,1,12,13.0,11,10,1
+m12_len7,12,22,1,12,13.0,11,10,1
+m20_dangerous,20,22,1,20,21.0,3,2,1

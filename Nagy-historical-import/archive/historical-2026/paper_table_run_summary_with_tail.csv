@@ -1,0 +1,5 @@
+run_id,base_m,max_m,dangerous_at_base,last_dangerous_m,first_fully_safe_m,healing_depth,terminal_cycles_at_max_m,edge_rows,total_lift_seeds,mu_min_overall,mu_max_overall,mu_weighted_mean
+m10_dangerous_tail,10,22,1,11,12,2,1,14,124,0.0,56.0,16.911290322580644
+m11_dangerous_tail,11,22,1,11,12,1,1,11,70,0.0,56.0,24.17142857142857
+m12_dangerous_tail,12,22,2,12,13,1,1,11,62,0.0,65.0,29.370967741935484
+m12_example_tail,12,22,1,12,13,1,1,10,30,0.0,58.0,27.13333333333333

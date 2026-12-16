@@ -1,0 +1,767 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\ord}{ord}
+
+\title{Healing of Dangerous Cycles in Syracuse Dynamics\\Modulo Powers of Two}
+
+\author{Stephen L.\ Nagy}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We study the odd-only Syracuse (Collatz) dynamics on the functional graph 
+of odd residues modulo~$2^m$, classifying directed cycles by their mean 
+$2$-adic valuation~$\bar{t}(C)$. A cycle is \emph{dangerous} if 
+$\bar{t}(C) < \log_2 3$, which would be necessary for a corresponding 
+integer cycle to exhibit net growth. Through exhaustive enumeration for 
+$m \le 30$ and parallel statistical sampling for $31 \le m \le 816$, we 
+prove that dangerous cycles occur only at 
+$m \in \{10,11,12,20\}$ within the exhaustive range $m \le 30$, 
+producing exactly five dangerous cycles there. In the sampled range 
+$31 \le m \le 816$, no dangerous cycle was detected. All five become 
+safe upon lifting to modulus~$2^{22}$, and in each case the observed 
+lifted cycle has mean valuation~$\bar{t} = 2.000$, matching the expected 
+$2$-adic mean. We prove that the empirical $t$-value distribution on 
+any finite cycle cannot exactly match the geometric law 
+$\Pr(t = j) = 2^{-j}$, and we formulate a precise conjecture 
+characterizing this \emph{healing phenomenon} as asymptotic approach to 
+the $2$-adic geometric valuation law under modular lifting. We also derive a rotation integrality constraint 
+on hypothetical integer cycles: any odd-step cycle of length~$L$ 
+requires that~$L$ simultaneous divisibility conditions 
+$(2^T - 3^L) \mid K_r$ hold, one for each cyclic rotation of the 
+$t$-sequence, where $K_r$ is the corresponding closure numerator. 
+Exhaustive verification for $L \le 8$ confirms that no nontrivial 
+integer cycle exists at these lengths. We discuss implications for the 
+Collatz conjecture and propose directions for extending the 
+integrality obstruction to all cycle lengths.
+\end{abstract}
+
+\tableofcontents
+
+%% ============================================================
+\section{Introduction}
+\label{sec:intro}
+%% ============================================================
+
+The Collatz conjecture, proposed by Lothar Collatz in 1937, asserts that 
+every positive integer eventually reaches~$1$ under iteration of the map 
+$n \mapsto n/2$ (if $n$ is even) or $n \mapsto 3n+1$ (if $n$ is odd). 
+Despite its elementary statement, the conjecture remains open. 
+Computational verification has been carried out for all starting values 
+up to~$2^{71}$ by Barina~\cite{barina2021}, and the strongest 
+theoretical result is due to Tao~\cite{tao2022}, who proved that almost 
+all orbits (in the sense of logarithmic density) descend below any 
+prescribed function tending to infinity.
+
+A natural approach to the conjecture focuses on ruling out nontrivial 
+periodic orbits. The \emph{odd-only} or \emph{Syracuse} formulation 
+restricts attention to odd iterates: for odd $n$, define 
+$f(n) = (3n+1)/2^{t(n)}$ where $t(n) = \nu_2(3n+1)$ is the $2$-adic 
+valuation of $3n+1$. A nontrivial integer cycle under $f$ would 
+constitute a counterexample to the Collatz conjecture (the divergent 
+trajectory case requires separate treatment). Steiner~\cite{steiner1977} 
+proved that no $1$-cycle exists; Simons and de~Weger~\cite{simonsdeweger2005} 
+extended this to $k$-cycles for $k \le 68$; and 
+Hercher~\cite{hercher2023} pushed the bound to $k \le 91$. The 
+minimum total cycle length for a nontrivial cycle is currently known to 
+exceed $2 \times 10^{11}$, via the continued fraction approach to 
+$\log_2 3$ initiated by Steiner and refined by 
+Eliahou~\cite{eliahou1993} and Halbeisen--Hungerb\"uhler~\cite{halbeisen1997}.
+
+In this paper we study a complementary phenomenon. Rather than bounding 
+cycle lengths directly, we examine the \emph{statistical structure} of 
+cycles in the finite functional graphs obtained by reducing the Syracuse 
+map modulo~$2^m$. These modular dynamics are exactly computable for 
+moderate~$m$ and amenable to statistical sampling for large~$m$. Our 
+central empirical finding is a \emph{healing phenomenon}: cycles whose 
+mean $2$-adic valuation falls below the critical threshold 
+$\log_2 3 \approx 1.585$ exist only at a small number of low moduli, 
+and all such cycles acquire safe (supercritical) mean valuation when 
+lifted to higher precision. We document this phenomenon through 
+exhaustive computation up to $m = 30$ and sampling up to $m = 816$, 
+covering moduli as large as~$2^{816} \approx 4.4 \times 10^{245}$.
+
+We supplement the computational results with two theoretical 
+contributions: (1) a proof that no finite cycle can have its $t$-value 
+distribution match the limiting geometric law exactly, establishing a 
+fundamental tension between equidistribution and finiteness; and (2) a 
+rotation integrality constraint showing that hypothetical integer cycles 
+must satisfy~$L$ simultaneous divisibility conditions, one for each 
+cyclic rotation of the $t$-sequence.
+
+%% ============================================================
+\section{Setup and Notation}
+\label{sec:setup}
+%% ============================================================
+
+\begin{definition}[Syracuse dynamics modulo $2^m$]
+\label{def:syracuse}
+For a positive integer $m$ and an odd residue $r \pmod{2^m}$, define
+\begin{align}
+t_m(r) &:= \nu_2(3r + 1), \label{eq:tdef} \\
+f_m(r) &:= \frac{3r + 1}{2^{t_m(r)}} \pmod{2^m}. \label{eq:fdef}
+\end{align}
+The map $f_m$ is a function on the set of odd residues modulo~$2^m$. 
+Since this set is finite, every orbit of $f_m$ eventually enters a 
+directed cycle. We write $\mathcal{C}_m$ for the set of all directed 
+cycles of $f_m$.
+\end{definition}
+
+\begin{definition}[Cycle classification]
+\label{def:classification}
+For a cycle $C = (r_0, r_1, \ldots, r_{L-1})$ in $\mathcal{C}_m$, 
+where $r_{i+1} = f_m(r_i)$ and indices are taken modulo~$L$, define 
+the \emph{$t$-sequence} $(t_0, t_1, \ldots, t_{L-1})$ where 
+$t_i := t_m(r_i)$, the \emph{total valuation} $T := \sum_{i=0}^{L-1} t_i$, 
+and the \emph{mean valuation}
+\begin{equation}
+\bar{t}(C) := \frac{T}{L} = \frac{1}{L}\sum_{i=0}^{L-1} t_i.
+\label{eq:meant}
+\end{equation}
+The cycle $C$ is \emph{dangerous} if $\bar{t}(C) < \log_2 3 \approx 1.58496$ 
+and \emph{safe} otherwise.
+\end{definition}
+
+The terminology reflects the role of $\log_2 3$ in the growth analysis 
+of Collatz orbits: each odd step multiplies by~$3$ and divides 
+by~$2^{t_i}$, so the net effect over a full cycle is multiplication 
+by $3^L / 2^T$. This factor is less than~$1$ (contraction) if and only 
+if $T/L > \log_2 3$, i.e., the cycle is safe.
+
+\begin{definition}[Empirical $t$-distribution]
+\label{def:empirical}
+For a cycle $C$ of length~$L$, define the empirical measure
+\begin{equation}
+\mu_C(j) := \frac{1}{L} \#\{i : t_i = j\}, \quad j \ge 1.
+\label{eq:empirical}
+\end{equation}
+\end{definition}
+
+\begin{definition}[Modular lifting]
+\label{def:lifting}
+Given a cycle $C \in \mathcal{C}_m$, a \emph{lift} of $C$ to 
+$\mathcal{C}_{m'}$ (with $m' > m$) is a cycle $C' \in \mathcal{C}_{m'}$ 
+such that $C' \pmod{2^m}$ projects onto~$C$, i.e., reducing each 
+residue in~$C'$ modulo~$2^m$ yields a periodic orbit whose image is 
+exactly the cycle~$C$. Equivalently, the projection of~$C'$ to odd 
+residues modulo~$2^m$ factors through~$C$, possibly traversing residues 
+of~$C$ multiple times.
+\end{definition}
+
+%% ============================================================
+\section{The 2-Adic Distribution Law}
+\label{sec:distribution}
+%% ============================================================
+
+The following result governs the ``background'' distribution of 
+$t$-values and is central to understanding why dangerous cycles are 
+anomalous.
+
+\begin{proposition}[2-adic frequency law]
+\label{prop:frequency}
+Among odd residues modulo~$2^m$ (with $m \ge 2$), the random variable 
+$t = \nu_2(3n+1)$ satisfies
+\begin{equation}
+\Pr(t = j) = 2^{-j} \quad \text{for } 1 \le j \le m-1,
+\label{eq:frequency}
+\end{equation}
+and $\Pr(t = m) = 2^{-(m-1)}$. In particular, as $m \to \infty$, 
+$\Pr(t = j) \to 2^{-j}$ for each fixed~$j$.
+\end{proposition}
+
+\begin{proof}
+Fix $j \ge 1$. The condition $\nu_2(3n+1) \ge j$ is equivalent to 
+$3n + 1 \equiv 0 \pmod{2^j}$, i.e., $n \equiv -3^{-1} \pmod{2^j}$. 
+Since $\gcd(3, 2^j) = 1$, this congruence has a unique solution 
+modulo~$2^j$. Among the $2^{m-1}$ odd residues modulo~$2^m$, exactly 
+$2^{m-j}$ satisfy $t \ge j$, so for $1 \le j \le m$ we have
+\[
+\Pr(t \ge j) = \frac{2^{m-j}}{2^{m-1}} = 2^{1-j}.
+\]
+Therefore, for $1 \le j \le m-1$,
+\[
+\Pr(t = j) = \Pr(t \ge j) - \Pr(t \ge j+1) = 2^{1-j} - 2^{-j} = 2^{-j},
+\]
+and for $j = m$,
+\[
+\Pr(t = m) = \Pr(t \ge m) = 2^{1-m}.
+\]
+\end{proof}
+
+\begin{corollary}[Expected valuation]
+\label{cor:expectation}
+The expected value of $t$ over odd residues modulo~$2^m$ is
+\begin{equation}
+\bar{t}_m = \sum_{j=1}^{m-1} j \cdot 2^{-j} + m \cdot 2^{1-m} 
+= 2 - \frac{m+2}{2^m}.
+\label{eq:mean_finite}
+\end{equation}
+In particular, $\bar{t}_m \to 2$ as $m \to \infty$, with 
+$\bar{t}_{22} = 2 - 24/2^{22} \approx 1.9999943$.
+\end{corollary}
+
+\begin{proof}
+Standard computation using $\sum_{j \ge 1} j x^j = x/(1-x)^2$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:frequency} is implicit in the work of 
+Lagarias~\cite{lagarias1985} and follows from the known ergodicity 
+of the Collatz map on the $2$-adic integers~$\mathbb{Z}_2$ (see 
+Bernstein~\cite{bernstein1994} and Bernstein--Lagarias~\cite{bernstein1996}). 
+We include the elementary proof for self-containedness.
+\end{remark}
+
+%% ============================================================
+\section{Computational Results: Exhaustive Enumeration}
+\label{sec:exhaustive}
+%% ============================================================
+
+\subsection{Methodology}
+
+For $m \le 30$, we performed exhaustive enumeration of all directed 
+cycles in the functional graph of~$f_m$ on odd residues 
+modulo~$2^m$. The algorithm constructs the complete successor 
+table $r \mapsto f_m(r)$ for all $2^{m-1}$ odd residues, then 
+extracts cycles by standard path-tracing with visited-set 
+bookkeeping. For each cycle, the complete $t$-sequence is recorded 
+and statistics are computed.
+
+For $m \le 20$, lookup tables for $f_m$ and $t_m$ are precomputed in 
+memory. For $20 < m \le 30$, the step function is computed on the 
+fly using bit-manipulation for efficient $2$-adic valuation 
+($\nu_2(n)$ via \texttt{(n \& -n).bit\_length() - 1}$\,$).
+
+\subsection{Results}
+
+Table~\ref{tab:exhaustive} summarizes the exhaustive enumeration. 
+Dangerous cycles appear only at $m \in \{10, 11, 12, 20\}$ within the 
+exhaustive range, producing a total of five dangerous cycles across all 
+moduli tested up to $m=30$.
+
+\begin{table}[ht]
+\centering
+\caption{Cycle census for $f_m$, exhaustive enumeration ($8 \le m \le 30$). 
+Only moduli with dangerous cycles or at selected intervals are shown.}
+\label{tab:exhaustive}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$m$ & Total cycles & Dangerous & $\min \bar{t}$ & Status \\
+\midrule
+8  & 1 & 0 & 2.000000 & Safe \\
+10 & 2 & 1 & 1.423077 & Mixed \\
+11 & 2 & 1 & 1.480000 & Mixed \\
+12 & 3 & 2 & 1.166667 & Mixed \\
+13 & 1 & 0 & 2.000000 & Safe \\
+14 & 1 & 0 & 2.000000 & Safe \\
+16 & 1 & 0 & 2.000000 & Safe \\
+18 & 1 & 0 & 2.000000 & Safe \\
+20 & 2 & 1 & 1.363636 & Mixed \\
+21 & 1 & 0 & 2.000000 & Safe \\
+22 & 1 & 0 & 2.000000 & Safe \\
+24 & 1 & 0 & 2.000000 & Safe \\
+26 & 1 & 0 & 2.000000 & Safe \\
+28 & 1 & 0 & 2.000000 & Safe \\
+30 & 1 & 0 & 2.000000 & Safe \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The five dangerous cycles}
+\label{sec:five}
+
+Table~\ref{tab:dangerous} lists all dangerous cycles found across all 
+moduli in the exhaustive search.
+
+\begin{table}[ht]
+\centering
+\caption{Complete list of dangerous cycles found by exhaustive 
+enumeration ($m \le 30$).}
+\label{tab:dangerous}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$m$ & Length $L$ & $\bar{t}(C)$ & First residues \\
+\midrule
+10 & 26 & 1.4231 & 47, 71, 107, 161, 121, 91, \ldots \\
+11 & 25 & 1.4800 & 91, 137, 103, 155, 233, 175, \ldots \\
+12 & 7  & 1.2857 & 703, 1055, 1583, 2375, 3563, 1249, 937 \\
+12 & 6  & 1.1667 & 871, 1307, 1961, 1471, 2207, 3311 \\
+20 & 22 & 1.3636 & 119009, 89257, 66943, 100415, \ldots \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The healing phenomenon}
+\label{sec:healing}
+
+Each of the five dangerous cycles was lifted to modulus~$2^{22}$ using 
+the following procedure: for each residue $r$ in the dangerous cycle, 
+we trace the orbit of~$r$ in the functional graph of~$f_{22}$ until a 
+cycle is reached, and record the resulting cycle and its mean valuation.
+
+\begin{theorem}[Computational]
+\label{thm:healing_obs}
+All five dangerous cycles listed in Table~\ref{tab:dangerous}, when 
+lifted to modulus~$2^{22}$, produce cycles whose computed mean 
+valuation is $\bar{t} = 2.000$. No dangerous cycles exist in 
+$\mathcal{C}_m$ for any $21 \le m \le 30$ (exhaustive verification).
+\end{theorem}
+
+This is stated as a computational theorem: the verification is 
+exhaustive and deterministic for these moduli.
+
+%% ============================================================
+\section{Computational Results: Statistical Sampling}
+\label{sec:sampling}
+%% ============================================================
+
+\subsection{Methodology}
+
+For $31 \le m \le 816$, exhaustive enumeration is infeasible (the 
+number of odd residues modulo~$2^m$ exceeds~$10^9$ already at 
+$m = 31$). We instead sample $10{,}000$ uniformly random odd residues 
+modulo~$2^m$, trace each to its eventual cycle using Floyd's 
+cycle-finding algorithm, and record cycle statistics. Distinct cycles 
+are identified by sorting their residue sets. Computation was 
+performed on $32$-core parallel systems.
+
+\begin{remark}[Sampling limitations]
+At $m = 100$, the space of odd residues has approximately $10^{29}$ 
+elements, and $10^4$ samples cover roughly $10^{-25}$ of the space. 
+Our sampling reliably detects the dominant cycle (the lift of the 
+trivial cycle $\{1\}$) but cannot rule out the existence of rare 
+cycles with small basins of attraction. The results below should be 
+interpreted accordingly.
+\end{remark}
+
+\subsection{Results}
+
+Across all $786$ moduli sampled ($31 \le m \le 816$), the sampling 
+procedure detected only one distinct cycle at each modulus, and its 
+recorded mean valuation was $\bar{t} = 2.000000$ in every case. No dangerous cycle was found at any sampled modulus above 
+$m = 20$.
+
+Selected data points (the full dataset is available in the supplementary 
+materials):
+
+\begin{table}[ht]
+\centering
+\caption{Sampling results at selected moduli ($10{,}000$ samples each, 
+$32$ processes).}
+\label{tab:sampling}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$m$ & Cycles found & $\min \bar{t}$ & Status \\
+\midrule
+31  & 1 & 2.000000 & Safe \\
+50  & 1 & 2.000000 & Safe \\
+100 & 1 & 2.000000 & Safe \\
+200 & 1 & 2.000000 & Safe \\
+400 & 1 & 2.000000 & Safe \\
+600 & 1 & 2.000000 & Safe \\
+816 & 1 & 2.000000 & Safe \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ============================================================
+\section{Theoretical Results}
+\label{sec:theory}
+%% ============================================================
+
+\subsection{Exact equidistribution is impossible}
+
+\begin{theorem}[Equidistribution impossibility]
+\label{thm:equidist}
+No cycle of finite length $L \ge 1$ can have its empirical 
+$t$-distribution satisfy $\mu_C(j) = 2^{-j}$ for all $j \ge 1$.
+\end{theorem}
+
+\begin{proof}
+Exact equidistribution requires that $L \cdot 2^{-j}$ is a 
+nonneg\-ative integer for every $j \ge 1$, i.e., $2^j \mid L$ for all 
+$j$. No finite positive integer~$L$ satisfies this.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:equidist} establishes that the geometric law 
+$p_j = 2^{-j}$ cannot be realized as an exact empirical distribution on 
+any finite cycle. This creates a fundamental tension: the ergodic theory 
+of the Collatz map on~$\mathbb{Z}_2$ implies the geometric law for 
+almost every $2$-adic orbit in the measure-theoretic sense, whereas 
+any finite cycle must deviate from that law at the exact empirical 
+level. The healing phenomenon 
+documented in Sections~\ref{sec:exhaustive}--\ref{sec:sampling} 
+represents the finite-modulus resolution of this tension: cycles 
+approach but never exactly reach equidistribution.
+\end{remark}
+
+\subsection{The closure identity and rotation constraints}
+\label{sec:closure}
+
+The standard closure identity for odd-step Collatz cycles (see 
+Lagarias~\cite{lagarias1985}, Halbeisen--Hungerb\"uhler~\cite{halbeisen1997}) 
+states that if $(n_0, n_1, \ldots, n_{L-1})$ is a cycle of odd 
+integers under $f$ with $t$-sequence $(t_0, \ldots, t_{L-1})$, then
+\begin{equation}
+n_0 = \frac{K_0}{2^T - 3^L},
+\label{eq:closure}
+\end{equation}
+where $T = \sum_{i=0}^{L-1} t_i$ and
+\begin{equation}
+K_0 = \sum_{k=0}^{L-1} 3^{L-1-k} \cdot 2^{S_k}, 
+\quad S_k = \sum_{i=0}^{k-1} t_i, \quad S_0 = 0.
+\label{eq:Kdef}
+\end{equation}
+A positive cycle requires $2^T > 3^L$, i.e., $T/L > \log_2 3$ (the 
+cycle must be safe).
+
+\begin{definition}[Rotation numerators]
+\label{def:rotation}
+For each $r \in \{0, 1, \ldots, L-1\}$, define $K_r$ as the closure 
+numerator corresponding to the $t$-sequence rotated to start at 
+position~$r$:
+\begin{equation}
+K_r = \sum_{k=0}^{L-1} 3^{L-1-k} \cdot 2^{S_k^{(r)}},
+\label{eq:Krot}
+\end{equation}
+where $S_k^{(r)} = \sum_{i=0}^{k-1} t_{(r+i) \bmod L}$ with 
+$S_0^{(r)} = 0$.
+\end{definition}
+
+\begin{lemma}[Rotation integrality constraint]
+\label{lem:rotation}
+If $(n_0, n_1, \ldots, n_{L-1})$ is a cycle of positive odd integers 
+under~$f$, then for every rotation index $r \in \{0, \ldots, L-1\}$:
+\begin{equation}
+(2^T - 3^L) \mid K_r \quad \text{and} \quad 
+\frac{K_r}{2^T - 3^L} \text{ is a positive odd integer.}
+\label{eq:rotation_constraint}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The cycle $(n_r, n_{r+1}, \ldots, n_{r-1})$ (indices mod~$L$) is 
+itself a valid cycle with the rotated $t$-sequence. The closure 
+identity~\eqref{eq:closure} applied to this rotation gives 
+$n_r = K_r / (2^T - 3^L)$, and since $n_r$ is a positive odd integer 
+in the cycle, both divisibility and the positivity/oddness conditions 
+must hold.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:rotation} imposes $L$ simultaneous divisibility 
+conditions on the single denominator $D = 2^T - 3^L$: each of the $L$ 
+numerators $K_0, K_1, \ldots, K_{L-1}$ must be divisible by~$D$, and 
+each quotient must be a positive odd integer. For any prime $p \mid D$, 
+all $L$ values $K_r$ must vanish modulo~$p$. This provides a 
+filtration that is substantially stronger than the single-rotation 
+closure test.
+\end{remark}
+
+\subsection{Exhaustive verification for small $L$}
+
+\begin{theorem}[Computational]
+\label{thm:smallL}
+For every odd-step cycle length $L$ with $2 \le L \le 8$ and every 
+$T$ with $L < T \le 3L$ satisfying $2^T > 3^L$, the rotation 
+integrality constraint (Lemma~\ref{lem:rotation}) admits no nontrivial 
+solution. The only $t$-sequence satisfying all conditions is the 
+constant sequence $t_i = 2$ for all~$i$ (with $T = 2L$), which yields 
+$n_r = 1$ for all~$r$---the trivial cycle.
+\end{theorem}
+
+\begin{proof}
+By exhaustive enumeration. For each $(L, T)$ pair, all compositions 
+of~$T$ into $L$ parts $\ge 1$ (i.e., all valid $t$-sequences) were 
+generated. For each $t$-sequence, all $L$ rotation numerators 
+$K_0, \ldots, K_{L-1}$ were computed using exact integer arithmetic 
+and tested for divisibility by $D = 2^T - 3^L$. The counts are 
+recorded in Table~\ref{tab:sieve}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exhaustive $t$-sequence sieve for small $L$. For each 
+$(L, T)$ with $D > 0$, the number of compositions is listed alongside 
+the number passing the first rotation test ($D \mid K_0$) and all 
+$L$ rotation tests simultaneously.}
+\label{tab:sieve}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$L$ & $T$ & $D = 2^T - 3^L$ & Compositions & Pass $K_0$ & Pass all \\
+\midrule
+2 & 4 & 7      & 3    & 1 & 1 (trivial) \\
+2 & 5 & 23     & 4    & 0 & 0 \\
+3 & 6 & 37     & 10   & 1 & 1 (trivial) \\
+3 & 7 & 101    & 15   & 0 & 0 \\
+4 & 7 & 47     & 20   & 0 & 0 \\
+4 & 8 & 175    & 35   & 1 & 1 (trivial) \\
+5 & 8 & 13     & 35   & 0 & 0 \\
+5 & 9 & 269    & 70   & 0 & 0 \\
+5 & 10 & 781   & 126  & 1 & 1 (trivial) \\
+6 & 10 & 295   & 126  & 0 & 0 \\
+6 & 11 & 1319  & 252  & 0 & 0 \\
+7 & 12 & 1909  & 462  & 0 & 0 \\
+7 & 13 & 6005  & 924  & 0 & 0 \\
+8 & 13 & 1631  & 792  & 0 & 0 \\
+8 & 14 & 9823  & 1716 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ============================================================
+\section{Nagy's Conjecture}
+\label{sec:conjecture}
+%% ============================================================
+
+The computational data of 
+Sections~\ref{sec:exhaustive}--\ref{sec:sampling} and the theoretical 
+constraints of Section~\ref{sec:theory} motivate the following 
+conjecture, which gives a precise formulation of the healing 
+phenomenon.
+
+\begin{conjecture}[Nagy]
+\label{conj:nagy}
+In the Syracuse dynamics modulo~$2^m$:
+\begin{enumerate}[label=(\roman*)]
+\item Dangerous cycles arise precisely when the empirical 
+$t$-distribution $\mu_C$ deviates substantially from the geometric 
+law $p_j = 2^{-j}$.
+\item For every cycle $C \in \mathcal{C}_m$, there exists a finite 
+$k_0$ (depending on $C$) such that all lifts of $C$ to 
+$\mathcal{C}_{m+k}$ are safe for $k \ge k_0$.
+\item For cycles arising in compatible lift towers, the empirical 
+$t$-distribution is conjectured to approach the geometric law in the 
+large-modulus limit, and the corresponding mean valuation is 
+conjectured to approach~$2$.
+\end{enumerate}
+\end{conjecture}
+
+Part~(ii) is the core of the conjecture: it asserts that the healing 
+phenomenon observed for the five known dangerous cycles is universal. 
+The computational evidence is consistent with $k_0 \le 12$ in all 
+observed cases.
+
+\begin{remark}
+Conjecture~\ref{conj:nagy}, if proved, would not by itself resolve the 
+Collatz conjecture, for two reasons. First, it concerns modular cycles 
+rather than integer cycles; a hypothetical integer cycle of very large 
+length might project to safe modular cycles at every finite level 
+without being detected by sampling. Second, the conjecture does not 
+address divergent trajectories. However, together with strengthened 
+integrality obstructions (extending Theorem~\ref{thm:smallL} to all 
+cycle lengths), it would provide a framework in which the 
+non-existence of nontrivial integer cycles follows from the 
+incompatibility of modular equidistribution with integer closure.
+\end{remark}
+
+%% ============================================================
+\section{Connections to Known Results}
+\label{sec:connections}
+%% ============================================================
+
+\subsection{Ergodicity of the Collatz map on $\mathbb{Z}_2$}
+
+The Syracuse map $f$ extends to a continuous, measure-preserving, 
+ergodic map on the $2$-adic integers $\mathbb{Z}_2$ (see 
+Lagarias~\cite{lagarias1985}, Bernstein--Lagarias~\cite{bernstein1996}). 
+Ergodicity implies that for $\mu$-almost every $x \in \mathbb{Z}_2$, 
+the time-average of $t$ along the orbit of~$x$ equals the 
+space-average, which is~$2$ by Corollary~\ref{cor:expectation}. The 
+healing phenomenon can be understood as the finite-modulus shadow of 
+this ergodic convergence: as $m$ increases, the modular dynamics appear 
+increasingly consistent with the $2$-adic statistical law, and the 
+observed cycle means move toward the ergodic average.
+
+\subsection{Cycle length bounds}
+
+The continued fraction expansion of $\log_2 3$ plays a central role in 
+bounding cycle lengths. The convergents $p/q$ of $\log_2 3$ identify 
+the pairs $(L, T) = (q, p)$ at which $|2^T - 3^L|$ is minimized, 
+making the closure identity~\eqref{eq:closure} most likely to have 
+integer solutions. The 20th convergent yields 
+$p/q = 301994 / 190537$, which via 
+Eliahou's criterion~\cite{eliahou1993} gives the lower bound 
+$L \ge 17{,}087{,}915$ on odd-step cycle length (equivalently, total 
+cycle length $\ge 27{,}869{,}189$).
+
+Our rotation integrality constraint (Lemma~\ref{lem:rotation}) is 
+complementary to this approach: rather than using Diophantine 
+approximation to bound $L$ from below, it uses the algebraic structure 
+of the closure numerators $K_r$ to directly test feasibility for each 
+$(L, T)$ pair. For small~$L$, this provides a complete verification 
+(Theorem~\ref{thm:smallL}); extending it to large~$L$ requires either 
+computational scaling or theoretical analysis of the arithmetic 
+properties of the $K_r$ values modulo~$D$.
+
+%% ============================================================
+\section{Discussion and Future Directions}
+\label{sec:discussion}
+%% ============================================================
+
+\subsection{Summary of contributions}
+
+This paper makes three contributions:
+\begin{enumerate}
+\item \textbf{Documentation of the healing phenomenon.} We provide the 
+first systematic computational study of how dangerous cycles in 
+Syracuse dynamics modulo~$2^m$ behave under modular lifting, covering 
+moduli from $2^8$ to $2^{816}$. The complete census of dangerous 
+cycles for $m \le 30$ ($m \in \{10, 11, 12, 20\}$, five cycles total), 
+together with the observed healing of all five examples by $m = 22$, 
+appears to be new.
+
+\item \textbf{The equidistribution impossibility theorem.} 
+Theorem~\ref{thm:equidist}, while elementary, makes precise the 
+fundamental obstacle to realizing the ergodic limit on finite cycles.
+
+\item \textbf{The rotation integrality constraint.} 
+Lemma~\ref{lem:rotation} provides $L$ simultaneous divisibility 
+conditions that any hypothetical integer cycle must satisfy. Combined 
+with exhaustive $t$-sequence enumeration, this yields a complete 
+verification for $L \le 8$ (Theorem~\ref{thm:smallL}).
+\end{enumerate}
+
+\subsection{Open problems}
+
+\begin{enumerate}
+\item \textbf{Prove healing (Conjecture~\ref{conj:nagy}).} The most 
+important open problem arising from this work is to prove that 
+dangerous cycles cannot persist under modular lifting. A natural 
+approach would be to define a ``defect functional'' measuring distance 
+from equidistribution (e.g., $\chi^2$ divergence or total variation 
+distance) and prove that it contracts under lifting. The 
+measure-preserving ergodic structure of the Collatz map 
+on~$\mathbb{Z}_2$ suggests that such a contraction should exist, but 
+making this precise for individual cycles (rather than almost-all 
+statements) remains a challenge.
+
+\item \textbf{Extend the rotation sieve.} Theorem~\ref{thm:smallL} 
+covers $L \le 8$. Scaling to larger~$L$ is computationally feasible 
+(the number of compositions grows polynomially for fixed~$T - L$, and 
+modular reduction of $K_r$ allows testing without exact big-integer 
+arithmetic). Pushing this bound significantly would complement the 
+Steiner--Eliahou--Simons--de~Weger approach.
+
+\item \textbf{Integer-plausibility analysis at high moduli.} Our 
+sampling at large~$m$ detects only the trivial-cycle lift. An 
+interesting extension would be to systematically test whether cycles 
+at moderate~$m$ (obtained by exact enumeration) satisfy the necessary 
+integrality conditions for being projections of integer cycles. 
+Preliminary evidence suggests that they do not: the $t$-distributions 
+of safe modular cycles are generically incompatible with the closure 
+identity producing positive odd integers.
+
+\item \textbf{Connect healing to non-existence of integer cycles.} 
+The deepest question is whether Conjecture~\ref{conj:nagy}, combined 
+with integrality obstructions, suffices to rule out nontrivial 
+integer cycles entirely. This would require showing that no infinite 
+compatible tower of modular cycles (an element of the inverse limit 
+$\varprojlim \mathcal{C}_m$) can correspond to a positive integer---a 
+problem that touches on the boundary between algebraic and analytic 
+number theory.
+\end{enumerate}
+
+\subsection{Reproducibility}
+
+All computational results in this paper were produced using Python~3 
+with standard-library integer arithmetic (no floating-point 
+approximations in the cycle detection or closure identity 
+computations). The code, raw output logs, and instructions for 
+reproducing every table should be archived in a dedicated repository or 
+release accompanying this paper.
+
+%% ============================================================
+%% References
+%% ============================================================
+
+\begin{thebibliography}{99}
+
+\bibitem{barina2021}
+D.~Barina,
+Convergence verification of the Collatz problem,
+\emph{The Journal of Supercomputing} \textbf{77} (2021), 2681--2688.
+
+\bibitem{bernstein1994}
+D.\,J.~Bernstein,
+A non-iterative $2$-adic statement of the $3N+1$ conjecture,
+\emph{Proc.\ Amer.\ Math.\ Soc.}\ \textbf{121} (1994), 405--408.
+
+\bibitem{bernstein1996}
+D.\,J.~Bernstein and J.\,C.~Lagarias,
+The $3x+1$ conjugacy map,
+\emph{Canad.\ J.\ Math.}\ \textbf{48} (1996), 1154--1169.
+
+\bibitem{eliahou1993}
+S.~Eliahou,
+The $3x+1$ problem: new lower bounds on nontrivial cycle lengths,
+\emph{Discrete Math.}\ \textbf{118} (1993), 45--56.
+
+\bibitem{halbeisen1997}
+L.~Halbeisen and N.~Hungerb\"uhler,
+Optimal bounds for the length of rational Collatz cycles,
+\emph{Acta Arith.}\ \textbf{78} (1997), 227--239.
+
+\bibitem{hercher2023}
+C.~Hercher,
+There are no Collatz $m$-cycles with $m \le 91$,
+\emph{J.\ Integer Seq.}\ \textbf{26} (2023), Article~23.3.5.
+
+\bibitem{lagarias1985}
+J.\,C.~Lagarias,
+The $3x+1$ problem and its generalizations,
+\emph{Amer.\ Math.\ Monthly}\ \textbf{92} (1985), 3--23.
+
+\bibitem{lagarias2010}
+J.\,C.~Lagarias,
+The $3x+1$ Problem: An Annotated Bibliography,
+arXiv:math/0309224, updated 2010.
+
+\bibitem{simonsdeweger2005}
+J.~Simons and B.\,M.\,M.~de~Weger,
+Theoretical and computational bounds for $m$-cycles of the $3n+1$ 
+problem,
+\emph{Acta Arith.}\ \textbf{117} (2005), 51--70.
+
+\bibitem{steiner1977}
+R.\,P.~Steiner,
+A theorem on the Syracuse problem,
+\emph{Proc.\ 7th Manitoba Conf.\ Numer.\ Math.}, 1977, pp.\ 553--559.
+
+\bibitem{tao2022}
+T.~Tao,
+Almost all orbits of the Collatz map attain almost bounded values,
+\emph{Forum Math.\ Pi}\ \textbf{10} (2022), Paper No.~e12.
+
+\bibitem{terras1976}
+R.~Terras,
+A stopping time problem on the positive integers,
+\emph{Acta Arith.}\ \textbf{30} (1976), 241--252.
+
+\end{thebibliography}
+
+\end{document}

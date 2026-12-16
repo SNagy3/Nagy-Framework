@@ -1,0 +1,158 @@
+=== COMPREHENSIVE SYRACUSE DYNAMICS STUDY ===
+Threshold: log₂(3) = 1.584963
+
+
+=== Analyzing modulus 2^8 = 256 ===
+Found 1 cycles in 0.00s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^10 = 1024 ===
+Found 2 cycles in 0.00s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 1 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 1.423077
+Max avg_t: 2.000000
+Dangerous cycles (first 10 residues):
+  Cycle 2: [47, 71, 107, 161, 121, 91, 137, 103, 155, 233]... (len=26, avg_t=1.423077)
+
+=== Analyzing modulus 2^12 = 4096 ===
+Found 3 cycles in 0.00s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 2 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 1.166667
+Max avg_t: 2.000000
+Dangerous cycles (first 10 residues):
+  Cycle 2: [703, 1055, 1583, 2375, 3563, 1249, 937] (len=7, avg_t=1.285714)
+  Cycle 3: [871, 1307, 1961, 1471, 2207, 3311] (len=6, avg_t=1.166667)
+
+=== Analyzing modulus 2^13 = 8192 ===
+Found 1 cycles in 0.00s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^14 = 16384 ===
+Found 1 cycles in 0.00s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^16 = 65536 ===
+Found 1 cycles in 0.02s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^18 = 262144 ===
+Found 1 cycles in 0.06s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^20 = 1048576 ===
+Found 2 cycles in 0.26s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 1 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 1.363636
+Max avg_t: 2.000000
+Dangerous cycles (first 10 residues):
+  Cycle 2: [119009, 89257, 66943, 100415, 150623, 225935, 338903, 508355, 762533, 142975]... (len=22, avg_t=1.363636)
+
+=== Analyzing modulus 2^21 = 2097152 ===
+Found 1 cycles in 0.53s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^22 = 4194304 ===
+Found 1 cycles in 1.13s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^23 = 8388608 ===
+Found 1 cycles in 2.32s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^24 = 16777216 ===
+Found 1 cycles in 4.70s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^25 = 33554432 ===
+Found 1 cycles in 9.51s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^26 = 67108864 ===
+Found 1 cycles in 19.29s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^27 = 134217728 ===
+Found 1 cycles in 39.45s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^28 = 268435456 ===
+Found 1 cycles in 76.87s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^29 = 536870912 ===
+Found 1 cycles in 172.20s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== Analyzing modulus 2^30 = 1073741824 ===
+Found 1 cycles in 488.20s:
+  - 1 safe cycles (avg_t >= 1.5850)
+  - 0 dangerous cycles (avg_t < 1.5850)
+Min avg_t: 2.000000
+Max avg_t: 2.000000
+
+=== SUMMARY TABLE ===
+m   Modulus  Cycles  Dangerous  Min avg_t  Status
+------------------------------------------------------------
+8   256      1       0         2.000000   SAFE
+10  1024     2       1         1.423077   MIXED
+12  4096     3       2         1.166667   MIXED
+13  8192     1       0         2.000000   SAFE
+14  16384    1       0         2.000000   SAFE
+16  65536    1       0         2.000000   SAFE
+18  262144   1       0         2.000000   SAFE
+20  1048576  2       1         1.363636   MIXED
+21  2097152  1       0         2.000000   SAFE
+22  4194304  1       0         2.000000   SAFE
+23  8388608  1       0         2.000000   SAFE
+24  16777216 1       0         2.000000   SAFE
+25  33554432 1       0         2.000000   SAFE
+26  67108864 1       0         2.000000   SAFE
+27  134217728 1       0         2.000000   SAFE
+28  268435456 1       0         2.000000   SAFE
+29  536870912 1       0         2.000000   SAFE
+30  1073741824 1       0         2.000000   SAFE

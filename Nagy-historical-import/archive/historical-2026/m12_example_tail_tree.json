@@ -1,0 +1,395 @@
+{
+  "edges": [
+    {
+      "child_id": "m13:L1:min1:1:",
+      "mu_max": 58,
+      "mu_mean": 45.666666666666664,
+      "mu_median": 51.5,
+      "mu_min": 19,
+      "mu_samples": [
+        19,
+        21,
+        35,
+        44,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        58
+      ],
+      "parent_id": "m12:L6:min871:871,1307,1961:1471,2207,3311",
+      "weight": 12
+    },
+    {
+      "child_id": "m14:L1:min1:1:",
+      "mu_max": 15,
+      "mu_mean": 7.5,
+      "mu_median": 7.5,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        15
+      ],
+      "parent_id": "m13:L1:min1:1:",
+      "weight": 2
+    },
+    {
+      "child_id": "m15:L1:min1:1:",
+      "mu_max": 15,
+      "mu_mean": 7.5,
+      "mu_median": 7.5,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        15
+      ],
+      "parent_id": "m14:L1:min1:1:",
+      "weight": 2
+    },
+    {
+      "child_id": "m16:L1:min1:1:",
+      "mu_max": 32,
+      "mu_mean": 16.0,
+      "mu_median": 16.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        32
+      ],
+      "parent_id": "m15:L1:min1:1:",
+      "weight": 2
+    },
+    {
+      "child_id": "m17:L1:min1:1:",
+      "mu_max": 32,
+      "mu_mean": 16.0,
+      "mu_median": 16.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        32
+      ],
+      "parent_id": "m16:L1:min1:1:",
+      "weight": 2
+    },
+    {
+      "child_id": "m18:L1:min1:1:",
+      "mu_max": 32,
+      "mu_mean": 16.0,
+      "mu_median": 16.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        32
+      ],
+      "parent_id": "m17:L1:min1:1:",
+      "weight": 2
+    },
+    {
+      "child_id": "m19:L1:min1:1:",
+      "mu_max": 32,
+      "mu_mean": 16.0,
+      "mu_median": 16.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        32
+      ],
+      "parent_id": "m18:L1:min1:1:",
+      "weight": 2
+    },
+    {
+      "child_id": "m20:L1:min1:1:",
+      "mu_max": 32,
+      "mu_mean": 16.0,
+      "mu_median": 16.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        32
+      ],
+      "parent_id": "m19:L1:min1:1:",
+      "weight": 2
+    },
+    {
+      "child_id": "m21:L1:min1:1:",
+      "mu_max": 20,
+      "mu_mean": 10.0,
+      "mu_median": 10.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        20
+      ],
+      "parent_id": "m20:L1:min1:1:",
+      "weight": 2
+    },
+    {
+      "child_id": "m22:L1:min1:1:",
+      "mu_max": 56,
+      "mu_mean": 28.0,
+      "mu_median": 28.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        56
+      ],
+      "parent_id": "m21:L1:min1:1:",
+      "weight": 2
+    }
+  ],
+  "log2_3": 1.584962500721156,
+  "nodes": [
+    {
+      "cycle": [
+        871,
+        1307,
+        1961,
+        1471,
+        2207,
+        3311
+      ],
+      "id": "m12:L6:min871:871,1307,1961:1471,2207,3311",
+      "m": 12,
+      "metrics": {
+        "chi2": 0.5,
+        "dangerous": true,
+        "healed": false,
+        "hist": {
+          "1": 5,
+          "2": 1
+        },
+        "kl": 0.3581105017846316,
+        "length": 6,
+        "m": 12,
+        "max_t": 2,
+        "mean_t": 1.1666666666666667,
+        "min_t": 1,
+        "tv": 0.33333333333333337
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m13:L1:min1:1:",
+      "m": 13,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 13,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m14:L1:min1:1:",
+      "m": 14,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 14,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m15:L1:min1:1:",
+      "m": 15,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 15,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m16:L1:min1:1:",
+      "m": 16,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 16,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m17:L1:min1:1:",
+      "m": 17,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 17,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m18:L1:min1:1:",
+      "m": 18,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 18,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m19:L1:min1:1:",
+      "m": 19,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 19,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m20:L1:min1:1:",
+      "m": 20,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 20,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m21:L1:min1:1:",
+      "m": 21,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 21,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m22:L1:min1:1:",
+      "m": 22,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 22,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    }
+  ]
+}

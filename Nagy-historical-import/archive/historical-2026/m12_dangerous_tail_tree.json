@@ -1,0 +1,467 @@
+{
+  "edges": [
+    {
+      "child_id": "m13:L1:min1:1:",
+      "mu_max": 65,
+      "mu_mean": 52.92857142857143,
+      "mu_median": 59.5,
+      "mu_min": 16,
+      "mu_samples": [
+        16,
+        25,
+        39,
+        52,
+        53,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        64,
+        65
+      ],
+      "parent_id": "m12:L7:min703:703,1055,1583:3563,1249,937",
+      "weight": 14
+    },
+    {
+      "child_id": "m14:L1:min1:1:",
+      "mu_max": 15,
+      "mu_mean": 7.5,
+      "mu_median": 7.5,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        0,
+        15,
+        15
+      ],
+      "parent_id": "m13:L1:min1:1:",
+      "weight": 4
+    },
+    {
+      "child_id": "m15:L1:min1:1:",
+      "mu_max": 15,
+      "mu_mean": 7.5,
+      "mu_median": 7.5,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        0,
+        15,
+        15
+      ],
+      "parent_id": "m14:L1:min1:1:",
+      "weight": 4
+    },
+    {
+      "child_id": "m16:L1:min1:1:",
+      "mu_max": 32,
+      "mu_mean": 16.0,
+      "mu_median": 16.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "parent_id": "m15:L1:min1:1:",
+      "weight": 4
+    },
+    {
+      "child_id": "m17:L1:min1:1:",
+      "mu_max": 32,
+      "mu_mean": 16.0,
+      "mu_median": 16.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "parent_id": "m16:L1:min1:1:",
+      "weight": 4
+    },
+    {
+      "child_id": "m18:L1:min1:1:",
+      "mu_max": 32,
+      "mu_mean": 16.0,
+      "mu_median": 16.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "parent_id": "m17:L1:min1:1:",
+      "weight": 4
+    },
+    {
+      "child_id": "m19:L1:min1:1:",
+      "mu_max": 32,
+      "mu_mean": 16.0,
+      "mu_median": 16.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "parent_id": "m18:L1:min1:1:",
+      "weight": 4
+    },
+    {
+      "child_id": "m20:L1:min1:1:",
+      "mu_max": 32,
+      "mu_mean": 16.0,
+      "mu_median": 16.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "parent_id": "m19:L1:min1:1:",
+      "weight": 4
+    },
+    {
+      "child_id": "m21:L1:min1:1:",
+      "mu_max": 20,
+      "mu_mean": 10.0,
+      "mu_median": 10.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        0,
+        20,
+        20
+      ],
+      "parent_id": "m20:L1:min1:1:",
+      "weight": 4
+    },
+    {
+      "child_id": "m22:L1:min1:1:",
+      "mu_max": 56,
+      "mu_mean": 28.0,
+      "mu_median": 28.0,
+      "mu_min": 0,
+      "mu_samples": [
+        0,
+        0,
+        56,
+        56
+      ],
+      "parent_id": "m21:L1:min1:1:",
+      "weight": 4
+    },
+    {
+      "child_id": "m13:L1:min1:1:",
+      "mu_max": 58,
+      "mu_mean": 45.666666666666664,
+      "mu_median": 51.5,
+      "mu_min": 19,
+      "mu_samples": [
+        19,
+        21,
+        35,
+        44,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        58
+      ],
+      "parent_id": "m12:L6:min871:871,1307,1961:1471,2207,3311",
+      "weight": 12
+    }
+  ],
+  "log2_3": 1.584962500721156,
+  "nodes": [
+    {
+      "cycle": [
+        703,
+        1055,
+        1583,
+        2375,
+        3563,
+        1249,
+        937
+      ],
+      "id": "m12:L7:min703:703,1055,1583:3563,1249,937",
+      "m": 12,
+      "metrics": {
+        "chi2": 0.3469387755102041,
+        "dangerous": true,
+        "healed": false,
+        "hist": {
+          "1": 5,
+          "2": 2
+        },
+        "kl": 0.29291964356067257,
+        "length": 7,
+        "m": 12,
+        "max_t": 2,
+        "mean_t": 1.2857142857142858,
+        "min_t": 1,
+        "tv": 0.25
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m13:L1:min1:1:",
+      "m": 13,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 13,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m14:L1:min1:1:",
+      "m": 14,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 14,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m15:L1:min1:1:",
+      "m": 15,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 15,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m16:L1:min1:1:",
+      "m": 16,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 16,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m17:L1:min1:1:",
+      "m": 17,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 17,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m18:L1:min1:1:",
+      "m": 18,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 18,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m19:L1:min1:1:",
+      "m": 19,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 19,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m20:L1:min1:1:",
+      "m": 20,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 20,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m21:L1:min1:1:",
+      "m": 21,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 21,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m22:L1:min1:1:",
+      "m": 22,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 22,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        871,
+        1307,
+        1961,
+        1471,
+        2207,
+        3311
+      ],
+      "id": "m12:L6:min871:871,1307,1961:1471,2207,3311",
+      "m": 12,
+      "metrics": {
+        "chi2": 0.5,
+        "dangerous": true,
+        "healed": false,
+        "hist": {
+          "1": 5,
+          "2": 1
+        },
+        "kl": 0.3581105017846316,
+        "length": 6,
+        "m": 12,
+        "max_t": 2,
+        "mean_t": 1.1666666666666667,
+        "min_t": 1,
+        "tv": 0.33333333333333337
+      }
+    }
+  ]
+}

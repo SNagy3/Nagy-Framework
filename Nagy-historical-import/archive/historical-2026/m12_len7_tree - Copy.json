@@ -1,0 +1,296 @@
+{
+  "edges": [
+    {
+      "child_id": "m13:L1:min1:1:",
+      "parent_id": "m12:L7:min703:703,1055,1583:3563,1249,937"
+    },
+    {
+      "child_id": "m14:L1:min1:1:",
+      "parent_id": "m13:L1:min1:1:"
+    },
+    {
+      "child_id": "m15:L1:min1:1:",
+      "parent_id": "m14:L1:min1:1:"
+    },
+    {
+      "child_id": "m16:L1:min1:1:",
+      "parent_id": "m15:L1:min1:1:"
+    },
+    {
+      "child_id": "m17:L1:min1:1:",
+      "parent_id": "m16:L1:min1:1:"
+    },
+    {
+      "child_id": "m18:L1:min1:1:",
+      "parent_id": "m17:L1:min1:1:"
+    },
+    {
+      "child_id": "m19:L1:min1:1:",
+      "parent_id": "m18:L1:min1:1:"
+    },
+    {
+      "child_id": "m20:L1:min1:1:",
+      "parent_id": "m19:L1:min1:1:"
+    },
+    {
+      "child_id": "m21:L1:min1:1:",
+      "parent_id": "m20:L1:min1:1:"
+    },
+    {
+      "child_id": "m22:L1:min1:1:",
+      "parent_id": "m21:L1:min1:1:"
+    }
+  ],
+  "log2_3": 1.584962500721156,
+  "nodes": [
+    {
+      "cycle": [
+        703,
+        1055,
+        1583,
+        2375,
+        3563,
+        1249,
+        937
+      ],
+      "id": "m12:L7:min703:703,1055,1583:3563,1249,937",
+      "m": 12,
+      "metrics": {
+        "chi2": 0.3469387755102041,
+        "dangerous": true,
+        "healed": false,
+        "hist": {
+          "1": 5,
+          "2": 2
+        },
+        "kl": 0.29291964356067257,
+        "length": 7,
+        "m": 12,
+        "max_t": 2,
+        "mean_t": 1.2857142857142858,
+        "min_t": 1,
+        "tv": 0.25
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m13:L1:min1:1:",
+      "m": 13,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 13,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m14:L1:min1:1:",
+      "m": 14,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 14,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m15:L1:min1:1:",
+      "m": 15,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 15,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m16:L1:min1:1:",
+      "m": 16,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 16,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m17:L1:min1:1:",
+      "m": 17,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 17,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m18:L1:min1:1:",
+      "m": 18,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 18,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m19:L1:min1:1:",
+      "m": 19,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 19,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m20:L1:min1:1:",
+      "m": 20,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 20,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m21:L1:min1:1:",
+      "m": 21,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 21,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    },
+    {
+      "cycle": [
+        1
+      ],
+      "id": "m22:L1:min1:1:",
+      "m": 22,
+      "metrics": {
+        "chi2": 3.0,
+        "dangerous": false,
+        "healed": true,
+        "hist": {
+          "2": 1
+        },
+        "kl": 1.3862943611158907,
+        "length": 1,
+        "m": 22,
+        "max_t": 2,
+        "mean_t": 2.0,
+        "min_t": 2,
+        "tv": 0.75
+      }
+    }
+  ]
+}

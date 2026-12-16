@@ -1,0 +1,17 @@
+parent_id,child_id,total_weight,runs,sources,mu_min,mu_max,mu_mean,mu_median
+"m11:L25:min91:91,137,103:215,323,485",m12:L1:min1:1:,100,m10_dangerous_tail|m11_dangerous_tail,m10_dangerous_tail_edges.csv|m11_dangerous_tail_edges.csv,8,55,27.74,26.0
+"m10:L26:min47:47,71,107:55,83,125","m11:L25:min91:91,137,103:215,323,485",36,m10_dangerous_tail,m10_dangerous_tail_edges.csv,0,19,3.7777777777777777,0.0
+"m12:L6:min871:871,1307,1961:1471,2207,3311",m13:L1:min1:1:,24,m12_dangerous_tail|m12_example_tail,m12_dangerous_tail_edges.csv|m12_example_tail_edges.csv,19,58,45.666666666666664,51.5
+"m10:L26:min47:47,71,107:55,83,125",m11:L1:min1:1:,16,m10_dangerous_tail,m10_dangerous_tail_edges.csv,6,22,13.3125,13.5
+"m12:L7:min703:703,1055,1583:3563,1249,937",m13:L1:min1:1:,14,m12_dangerous_tail,m12_dangerous_tail_edges.csv,16,65,52.92857142857143,59.5
+m13:L1:min1:1:,m14:L1:min1:1:,10,m10_dangerous_tail|m11_dangerous_tail|m12_dangerous_tail|m12_example_tail,m10_dangerous_tail_edges.csv|m11_dangerous_tail_edges.csv|m12_dangerous_tail_edges.csv|m12_example_tail_edges.csv,0,15,7.5,7.5
+m14:L1:min1:1:,m15:L1:min1:1:,10,m10_dangerous_tail|m11_dangerous_tail|m12_dangerous_tail|m12_example_tail,m10_dangerous_tail_edges.csv|m11_dangerous_tail_edges.csv|m12_dangerous_tail_edges.csv|m12_example_tail_edges.csv,0,15,7.5,7.5
+m15:L1:min1:1:,m16:L1:min1:1:,10,m10_dangerous_tail|m11_dangerous_tail|m12_dangerous_tail|m12_example_tail,m10_dangerous_tail_edges.csv|m11_dangerous_tail_edges.csv|m12_dangerous_tail_edges.csv|m12_example_tail_edges.csv,0,32,16.0,16.0
+m16:L1:min1:1:,m17:L1:min1:1:,10,m10_dangerous_tail|m11_dangerous_tail|m12_dangerous_tail|m12_example_tail,m10_dangerous_tail_edges.csv|m11_dangerous_tail_edges.csv|m12_dangerous_tail_edges.csv|m12_example_tail_edges.csv,0,32,16.0,16.0
+m17:L1:min1:1:,m18:L1:min1:1:,10,m10_dangerous_tail|m11_dangerous_tail|m12_dangerous_tail|m12_example_tail,m10_dangerous_tail_edges.csv|m11_dangerous_tail_edges.csv|m12_dangerous_tail_edges.csv|m12_example_tail_edges.csv,0,32,16.0,16.0
+m18:L1:min1:1:,m19:L1:min1:1:,10,m10_dangerous_tail|m11_dangerous_tail|m12_dangerous_tail|m12_example_tail,m10_dangerous_tail_edges.csv|m11_dangerous_tail_edges.csv|m12_dangerous_tail_edges.csv|m12_example_tail_edges.csv,0,32,16.0,16.0
+m19:L1:min1:1:,m20:L1:min1:1:,10,m10_dangerous_tail|m11_dangerous_tail|m12_dangerous_tail|m12_example_tail,m10_dangerous_tail_edges.csv|m11_dangerous_tail_edges.csv|m12_dangerous_tail_edges.csv|m12_example_tail_edges.csv,0,32,16.0,16.0
+m20:L1:min1:1:,m21:L1:min1:1:,10,m10_dangerous_tail|m11_dangerous_tail|m12_dangerous_tail|m12_example_tail,m10_dangerous_tail_edges.csv|m11_dangerous_tail_edges.csv|m12_dangerous_tail_edges.csv|m12_example_tail_edges.csv,0,20,10.0,10.0
+m21:L1:min1:1:,m22:L1:min1:1:,10,m10_dangerous_tail|m11_dangerous_tail|m12_dangerous_tail|m12_example_tail,m10_dangerous_tail_edges.csv|m11_dangerous_tail_edges.csv|m12_dangerous_tail_edges.csv|m12_example_tail_edges.csv,0,56,28.0,28.0
+m12:L1:min1:1:,m13:L1:min1:1:,4,m10_dangerous_tail|m11_dangerous_tail,m10_dangerous_tail_edges.csv|m11_dangerous_tail_edges.csv,0,39,19.5,19.5
+m11:L1:min1:1:,m12:L1:min1:1:,2,m10_dangerous_tail,m10_dangerous_tail_edges.csv,0,56,28.0,28.0
