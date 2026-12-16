@@ -11,6 +11,21 @@ Research program on Syracuse dynamics, modular healing, and integer-cycle obstru
 
 ## Current work on divergence
 
+[How far must a slowly escaping Collatz orbit fall?](papers/Nagy_Orbit_Drawdowns.pdf)
+([LaTeX](papers/Nagy_Orbit_Drawdowns.tex)) bounds the falls required in
+a hypothetical divergent orbit, counting odd steps only. If the orbit
+stays below a fixed quadratic bound even along an infinite subsequence,
+its values must fall by a factor greater than 3.836 at arbitrarily late
+times. Section 5 excludes an uncountable family of expanding valuation
+sequences from realization by a single positive integer. Faster escape
+and escape with deeper falls remain open.
+
+Run `python -m src.drawdown` to reproduce the eight integer certificates
+for the growth thresholds in Section 4. The [tests](tests/test_drawdown.py)
+also compare small cases with direct enumeration.
+
+## Earlier interval bound
+
 [Interval counts and the cost of rising Collatz minima](papers/Nagy_Orbit_Intervals.pdf)
 ([LaTeX](papers/Nagy_Orbit_Intervals.tex)) develops the
 [future-minimum argument](docs/FUTURE_MINIMUM_CHAINS.md).

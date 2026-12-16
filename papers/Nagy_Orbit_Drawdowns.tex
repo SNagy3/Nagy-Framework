@@ -1,0 +1,295 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1.04in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173957}
+\definecolor{sea}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=sea,
+pdftitle={How far must a slowly escaping Collatz orbit fall?},
+pdfauthor={Nagy Framework}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{NAGY FRAMEWORK\quad / \quad INTEGER DYNAMICS}}
+\fancyhead[R]{\small\textcolor{sea}{Research draft \quad December 2026}}
+\fancyfoot[L]{\small\textcolor{ink}{Growth and falls in odd Collatz orbits}}
+\fancyfoot[R]{\small\thepage}
+\newcommand{\topic}[1]{\par\medskip{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\subtopic}[1]{\par\medskip\noindent{\bfseries\color{sea}#1}\quad}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\W}{W}
+\newcommand{\N}{\mathbb N}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\allowdisplaybreaks[0]
+\linespread{1.10}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink} How far must a slowly escaping\\[3pt] Collatz orbit fall?\par}
+\medskip
+{\small Stephen L. Nagy research project \quad$\cdot$\quad AI-assisted working paper}
+
+\subtopic{Summary}
+We prove a tradeoff between growth and the size of falls in a hypothetical
+divergent odd Collatz orbit. If its values are at most quadratic in the step
+index even along a subsequence, then at arbitrarily late times they must
+fall by factors approaching at least $3.8363$. We use this restriction
+to exclude a family of infinite valuation sequences whose every finite
+prefix occurs for a positive integer. The argument leaves open the
+existence of other divergent trajectories and of nontrivial cycles.
+
+\topic{1. Statement on the odd clock}
+Let $n_0$ be positive and odd. For $i\ge0$ put
+\[
+ t_i=v_2(3n_i+1),\qquad n_{i+1}=(3n_i+1)/2^{t_i},
+ \qquad \alpha=\log_2 3,\quad \beta=\alpha-1 .
+\]
+Assume the orbit is divergent, equivalently that its states are distinct.
+Indeed, a repeat implies periodicity from then on, and a sequence of distinct
+positive integers tends to infinity. Set
+\[
+ m_i=\min_{j\ge i}n_j,\qquad D_i=n_i/m_i,\qquad
+ D=\limsup_{i\to\infty} D_i .
+\]
+A fall by a factor $R$ may take several odd steps. The starting state
+is included in the minimum. All logarithms below use base two unless
+marked $\ln$.
+
+\subtopic{Theorem 1}
+If $D<2$, growth is at least exponential. If $D\le2$, then
+$n_i/i^a\to\infty$ for every fixed $a>0$. Under the stronger assumption
+$D_i\le2$ eventually, $n_i\ge\exp(c\,i^{1/15.3})$ eventually for some $c>0$.
+
+For $2<R\le4$, suppose $D\le R$ and set
+\[
+ d=\log_2 R-1,\qquad
+ h(d)=d-(1-\beta)\max(0,d-\beta).
+\]
+Then
+\[
+ \boxed{\quad \#\{i:m_i\le X\}\le X^{h(d)/\alpha+o(1)}.\quad} \tag{1}
+\]
+In particular if $n_i\le C i^a$ infinitely often, then $a h(d)\ge\alpha$
+whenever $D\le R$ in this range. Indeed, all indices through $i$ have
+$m_j\le n_i$. Taking $a=2$ and solving this inequality gives
+\[
+ D\ \ge\ 2^{1+(\alpha/2-(1-\beta)\beta)/\beta}=3.8363069\ldots .
+\]
+The conclusion also holds if $D>4$. It is a lower bound on a limit
+superior, with no assertion that the exact threshold is attained.
+
+\newpage
+\topic{2. Why integer starts limit the count}
+Fix a finite $R\ge2$ with $D\le R$, and put $r=\log_2 R$.
+We count indices with $X\le m_i<2X$. Set
+$k=\lceil\log_3(64R^2X)\rceil$ and $\delta=1/k$.
+
+\subtopic{Discarded starts}
+At most $O(k(1+1/\delta))$ such indices have
+$m_{i+k}>2^\delta m_i$. In each residue class of indices modulo $k$,
+the nondecreasing minima can make at most $1/\delta$ such jumps
+within the shell and one more to leave it.
+
+\subtopic{Remaining starts}
+There is a nonnegative $\epsilon_X\to0$ with
+$D_s\le R2^{\epsilon_X}$ for all $s$ with $m_s\ge X$, by the definition
+of the limit superior. For $0\le j\le k$ we have
+\[
+ m_i\le n_{i+j}\le 2^{r+\delta+\epsilon_X}m_i.
+\]
+Write $T_j=\sum_{s=i}^{i+j-1}t_s$ and $y=\log_2(n_i/m_i)$.
+The exact product identity gives
+\[
+ \log_2(n_{i+j}/m_i)=y+j\alpha-T_j+E_j,\qquad
+ 0\le E_j=\sum_{s=i}^{i+j-1}\log_2(1+1/(3n_s))
+ \le c_X:=\frac{k}{3X\ln 2}.
+\]
+For $z=y+c_X$ and $\eta=\delta+\epsilon_X+c_X$ this implies
+\[
+ z+j\alpha-r-\eta\le T_j\le z+j\alpha,\qquad 1\le j\le k. \tag{2}
+\]
+As $z$ ranges over $[0,r+1]$ for large $X$, split it at all points
+where an endpoint in (2) is integral. There are $O_R(k)$ cells,
+including singleton boundaries. In each cell the allowable integer
+sets are constant. We may count using any one phase in that cell.
+
+\subtopic{One start per word}
+A vector $(T_1,\ldots,T_k)$ specifies the valuation word.
+Put $T_0=0$ and $B=\sum_{j=0}^{k-1}3^{k-1-j}2^{T_j}$.
+Since $2^{T_k}n_{i+k}=3^k n_i+B$ with odd endpoint,
+\[
+ n_i\equiv(2^{T_k}-B)3^{-k}\pmod{2^{T_k+1}}. \tag{3}
+\]
+Here $2^{T_k+1}\ge2\cdot3^k/2^{r+\eta}>4RX$ for large $X$,
+whereas $n_i<4RX$. Distinctness therefore allows at most one index
+per word across this entire shell. This is the positive-integer
+restriction used in every bound below.
+
+Conversely, each finite word of positive valuations occurs. Choose
+a positive representative $n$ in (3). Put $B_0=0$,
+$B_{j+1}=3B_j+2^{T_j}$, so $B_k=B$. Then $3^kn+B_k$ has exact
+valuation $T_k$. For $0\le j<k$, reduction modulo $2^{T_j+1}$ gives
+\[
+ 0\equiv 3^{k-j}(3^jn+B_j)+3^{k-j-1}2^{T_j}.
+\]
+Thus $3^jn+B_j$ has exact valuation $T_j$. The positive odd quotients
+$(3^jn+B_j)/2^{T_j}$ follow the prescribed recurrence.
+\newpage
+\topic{3. Counting words at and above a factor of two}
+For $1\le r\le2$ write $d=r-1$. At a representative phase $z$ put
+$F_j=\lfloor z+j\alpha\rfloor$, $u_j=z+j\alpha-F_j$ and
+$e_j=F_j-T_j$. Equation (2) permits exactly the nonnegative integers
+$e_j\le1+d+\eta-u_j$, before imposing the successive-step constraints.
+
+\subtopic{The count for $0\le d\le1$}
+There is one choice everywhere, a second where $u_j\le d+\eta$,
+and at most $o(k)$ sites with a third. The number of second choices
+is $dk+o(k)$. We use uniform distribution of irrational rotations
+uniformly in the starting phase. Indeed, every nonzero integer Fourier
+mode has average $O_\ell(1/k)$ by the geometric sum formula, uniformly
+in $z$. Continuous upper and lower approximations to interval indicators
+give the claim, also for endpoints tending to fixed limits.
+
+Whenever $0\le u_j<d-\beta$ and $j<k$, both sites $j,j+1$ allow
+two choices and $F_{j+1}-F_j=1$. Since $T_{j+1}>T_j$, the pair
+$(e_j,e_{j+1})=(0,1)$ is forbidden. These edges do not overlap because
+$d-\beta\le1-\beta<\beta$. Discard the $o(k)$ edges incident to a
+third choice. There remain $k\max(0,d-\beta)+o(k)$ disjoint pairs.
+Each replaces four possibilities by at most three. Thus the count per
+cell is at most
+\[
+ 2^{dk+o(k)}(3/4)^{k\max(0,d-\beta)+o(k)}=2^{k h(d)+o(k)}.
+\]
+Section 2 gives (1) after summing over cells and dyadic shells, since
+$k=\log_2 X/\alpha+O_R(1)$. For $d=0$ the count is $X^{o(1)}$,
+excluding every polynomial upper bound even on a subsequence.
+
+\subtopic{The exact factor two}
+If $D_i\le2$ eventually, take $\epsilon_X=0$ and redo Section 2 with
+$\delta=k^{-13.3}/2000$. The bound of Simons and de Weger quoted
+in [1] gives $\|j\alpha\|>j^{-13.3}/484$ for $j\ge1$, where
+$\|\cdot\|$ denotes distance to an integer. As $c_X=o(\delta)$, at most
+one $u_j$ can lie in $[0,\delta+c_X]$. There are at most two words
+per cell. The discarded indices cost $O(k^{14.3})$ per shell,
+so the cumulative count is $O((\log_2 X)^{15.3})$. Taking $X=n_i$
+gives the asserted stretched exponential lower bound.
+
+\subtopic{Below two}
+If $D<R<2$, choose a fixed $j$ with
+$0<\{j\alpha\}<1-\log_2 R$ by irrational rotation.
+For all sufficiently late starts, $n_{i+j}\ge n_i/R$ and $E_j=o(1)$.
+Thus $T_j\le j\alpha+\log_2 R+E_j<\lfloor j\alpha\rfloor+1$.
+It follows that $n_{i+j}\ge2^{\{j\alpha\}}n_i$. Iterate on each
+residue class of indices modulo $j$. This finishes Theorem 1.
+
+\newpage
+\topic{4. Larger falls and exact certificates}
+\subtopic{Theorem 2}
+Fix integers $r\ge2$ and $b\ge1$. For a generic phase $z$ (no integral
+$z+j\alpha$ for $1\le j\le b$), count all sequences of offsets
+$0\le e_j<r$ for which $F_j-e_j$ increases strictly.
+Let $M(r,b)$ be the maximum of this count over generic phases.
+Then
+\[
+ D\le2^r\quad\Longrightarrow\quad
+ \#\{i:m_i\le X\}\le X^{\log_3 M(r,b)/b+o(1)}. \tag{4}
+\]
+
+\emph{Proof.}
+In (2), $e_j$ can exceed $r-1$ only if $u_j\le\eta$.
+There are $o(k)$ such sites, uniformly in the phase. Divide the $k$
+positions into successive blocks of length $b$. Ignore restrictions
+across block boundaries. The blocks touching these sites and any
+incomplete final block have $o(k)$ positions in total since $b$ is
+fixed. At most $r+1$ choices per position suffice there. Every other
+block has a generic phase after translating $z$ by its starting offset
+times $\alpha$. It contributes at most $M(r,b)$. Apply Section 2 with
+the resulting bound $M(r,b)^{k/b}2^{o(k)}$ and sum shells.
+\hfill$\square$
+
+\subtopic{Exact evaluation}
+At position one set $v_1(e)=1$ for all $0\le e<r$. For
+$\Delta=F_{j+1}-F_j\in\{1,2\}$ use
+\[
+ v_{j+1}(e)=\sum_{f=\max(0,e+1-\Delta)}^{r-1}v_j(f).
+\]
+This counts all prefixes ending in $e$. Maximize $\sum_e v_b(e)$ by
+sweeping $2^z$ from 1 to 2. Floor $F_j$ increases once, at the rational
+$2^{\lceil j\alpha\rceil}/3^j$. These cuts are distinct by unique
+factorization. Hence $b+1$ open cells suffice.
+
+\subtopic{Computed consequences}
+Each column below certifies that if $n_i\le C i^a$ infinitely often
+with the indicated $a$, then $D$ must strictly exceed the listed ratio.
+Indeed the exact test is $M(r,512)^{1000a}<3^{512000}$, contradicting
+(4) when $D\le2^r$.
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\hline
+Ratio $2^r$ &4&8&16&32&64&128&256&512\\
+Exponent $a$&1.913&1.411&1.256&1.185&1.145&1.119&1.102&1.089\\
+\hline
+\end{tabular}
+\end{center}
+Run \texttt{python -m src.drawdown} at the repository root for the
+integer counts and rational exponents. The regression tests check both
+sides of the rounding on the $0.001$ grid and compare the recurrence
+against direct enumeration for small blocks. The table uses finite
+computations. Theorem 1 and the general bound (4) are analytic.
+
+\newpage
+\topic{5. An infinite family that fails integer realization}
+A word can pass every finite realization test and still be impossible
+for a single positive integer. The following family also has every
+prefix coefficient greater than one, with summable reciprocal
+coefficients.
+
+\subtopic{Construction}
+Write
+\[
+ A_j=(1+j/64)^2,\qquad f_j=j\alpha-\log_2 A_j,\qquad
+ T_j=\lfloor f_j\rfloor-e_j,\qquad T_0=0 .
+\]
+For $j\ge1$, choose $e_j=0$ or $1$, with $1$ allowed only when
+$\{f_j\}\le9/10$. Keep all choices for which $T_j>T_{j-1}$.
+The word consists of the positive increments $T_j-T_{j-1}$.
+
+There are uncountably many such words. Indeed
+$3/2<f_j-f_{j-1}<\alpha<2$, since
+$3(64/65)^2>2^{3/2}$. Whenever $\{f_j\}\le1/2$ the floor must have
+increased by two, so at these positions either choice is valid
+independently, with zero elsewhere. Such positions occur infinitely
+often. Otherwise the fractional parts would eventually stay in
+$(1/2,1)$, dropping by at least $2-\alpha$ at each step since each
+increment of the fractional part before reduction exceeds $1/2$.
+
+\subtopic{Exclusion}
+The linear coefficient $C_j=3^j/2^{T_j}$ satisfies
+\[
+ A_j\le C_j\le 2^{1.9} A_j .
+\]
+In particular $C_j>1$ for $j>0$, and $\sum_j C_j^{-1}<\infty$.
+If a single positive odd start $n$ realized the word, the affine formula
+would give
+\[
+ n_j=C_j\left(n+\frac13\sum_{\ell=0}^{j-1}C_\ell^{-1}\right).
+\]
+Hence the orbit would diverge with $n_j=O(j^2)$.
+The factor in parentheses is increasing. For any $i\le j$ we would
+have $n_i/n_j\le C_i/C_j\le2^{1.9}$, so $D\le2^{1.9}$.
+But $\alpha-2h(0.9)=2(\beta-0.7)^2+0.02>0$ in Theorem 1. This contradiction excludes
+every word in the family. \hfill$\square$
+
+\subtopic{Scope}
+The argument separates a class of positive-integer obstructions from
+real growth and finite congruence checks. Faster escape, or polynomial
+escape with sufficiently deep falls, is still possible under these
+estimates. No claim of priority or of a proof of Collatz is made.
+
+{\small
+\subtopic{Reference}
+[1] J. C. Lagarias,
+\href{https://arxiv.org/pdf/math/0512006#page=11}{\emph{Ternary expansions of powers of 2}},
+proof of the estimate (2.4), quoting Simons and de Weger, Lemma 12.
+We use $|p\ln2-j\ln3|>j^{-13.3}/484$ only for the quantitative
+factor-two estimate. The other conclusions do not rely on that estimate.}
+\end{document}
