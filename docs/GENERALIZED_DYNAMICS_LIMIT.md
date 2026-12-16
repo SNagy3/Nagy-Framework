@@ -1,0 +1,8 @@
+# Generalized dynamics: scope and obstruction
+Reproduced exact local enumeration for L=2..12 with all totals 3^L<2^T<=(10/3)^L and prior prefix pruning. Counts 0,2,0,9,23,59,129,363,1616,4404,6315; total 12920; zero integer closures. Independently evaluated word (1,1,1,1,1,5): N=665,D=295, rational numerators 133,229,373,589,913,1399 over 59, returning to 133/59.
+
+For generalized recurrence 2^t a'=3a+b with gcd(a,b)=1 and b odd coprime to 3, reduction modulo b gives a_L=3^L 2^(-T)a_0 mod b. Closure requires b|2^T-3^L. This is redundant with denominator construction and vacuous for b=1. It supplies no new ordinary Collatz obstruction.
+
+## Return to universal descent: record minima and suffixes
+If a positive odd orbit never repeats, it tends to infinity. Every tail therefore has an attained minimum. There exist infinitely many indices k with n_j>n_k for all j>k: take the unique minimum of each successive tail after the preceding such index. These are strictly increasing future-minimum states. At each such state t_k=1 (otherwise immediate descent). For every length L starting there, exact non-descent inequality holds. Thus excluding arbitrarily large future-minimum states suffices to exclude divergence, but does not exclude cycles. In particular a uniform finite bound on all permanently non-descending starts would suffice for full Collatz after finite verification. No such bound is established.
+Do not mistake future-minimum indices for ordinary running minima. No novelty claim or full regression run.
