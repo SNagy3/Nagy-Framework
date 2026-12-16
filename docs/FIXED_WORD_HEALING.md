@@ -1,9 +1,11 @@
-# Fixed-word single-wrap healing
+# Fixed-word bounds and infinite counterexample to permanent healing
 
-Rotate a single-wrap cycle so its wrap is last. Put M=2^m, A=3^L, B=2^T, D=A-B>0 and N=sum_j 3^(L-1-j)2^P_j. Then D*r=B*M-N. Since r<M, (B-D)*M<N. Consequently if A<2B, then M<N/(2B-A). This is a finite bound for that subclass, not all dangerous words.
+For a single-wrap dangerous cycle rotated so the wrap is last, put M=2^m, A=3^L, B=2^T, D=A-B>0. Then D*r=B*M-N. Since r<M, if A<2B then M<N/(2B-A). The last wrap necessarily has valuation 1, so its pre-wrap residue (2(r+M)-1)/3 is <M, implying 2r<M+1. If A<3B this yields M<(2N+D)/(3B-A). These bounds are conditional.
 
-For arbitrary dangerous words, the last wrap must have valuation 1, since S(r)<M for t>=2 and canonical r<M. Hence the final pre-wrap residue is (2(r+M)-1)/3. Its canonical bound requires 2r<M+1, giving (2B-D)*M<2N+D. If A<3B, this gives M<(2N+D)/(3B-A).
+## Infinite family
 
-Neither bound applies when A>=3B. In fact universal fixed-word healing is false: word (1,1) has A=9,B=4,N=5,D=5. For m congruent 0 mod 4, M=2^m, r=(4M-5)/5 is integral but violates the final wrap bound. This illustrates why divisibility alone is insufficient. A genuine counterexample is word (1,1,1,1), A=81,B=16,N=65,D=65; classification requires checking intermediate bounds rather than assuming healing. The latter is a candidate only, not a certified counterexample.
+For w=(1,1,2,1,1), L=5,T=6,N=251,D=179. For every m=35+178k, k>=0, let M=2^m. The five residues are (64M-251)/179, (96M-287)/179, (144M-341)/179, (108M-211)/179, (162M-227)/179. The final unreduced image is (243M-251)/179 = M+r0.
 
-Correction: no universal fixed-word healing claim is established here. Only the conditional bound above is proved.
+Proof: exact modular exponentiation gives 2^178=1 mod 179 and 64*2^35=251 mod 179. Thus r0 is integral for the entire progression. Since m>=35, r0 mod 128 is constant (179 is odd), so the exact valuation word agrees with the directly checked base case by the valuation-cylinder theorem. The displayed affine expressions follow by applying each valuation. All five residues are strictly between 0 and M and distinct for M>=2^35, by their slopes and intercepts. The final image wraps exactly once. Hence each is a length-five dangerous cycle with T/L=6/5. This disproves eventual absence of dangerous cycles in the canonical representative graph, even for a fixed word. It does not disprove Collatz.
+
+Verified directly at m=35,213,391; the last is outside the historical experimental cap of 300 and is only an algebraic spot check, not exhaustive enumeration.
