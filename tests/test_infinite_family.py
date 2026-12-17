@@ -3,7 +3,7 @@ from src.syracuse import step
 class InfiniteFamily(unittest.TestCase):
     def test_family(self):
         self.assertEqual(pow(2,178,179),1)
-        for m in (35,213,391):
+        for m in (35,213):  # user-approved modulus cap 300
             M=1<<m
             r,rem=divmod(64*M-251,179)
             self.assertEqual(rem,0)

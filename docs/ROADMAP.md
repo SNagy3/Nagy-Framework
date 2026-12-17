@@ -15,3 +15,11 @@
 | NF-011 | Publish reproducible research paper | Open |
 
 Retain historical exponent cap m<=300 for experiments; exhaustive enumeration is only feasible at much smaller m. Prioritize falsification and exact certificates over larger sampling runs.
+
+## 2026-12-17 continuation
+NF-005, NF-006 and NF-009: exact periodic-word first-mismatch certificate
+with a bridge from canonical wrap identities; see PERIODIC_SHADOW.md.
+NF-010: eventually periodic valuations cannot support divergence;
+aperiodic divergence and nontrivial positive cycles remain open.
+See ../FOUNDATION.md and ../DRIFT_LEDGER.md for pinned references,
+ongoing run counter, evidence and decisions.
